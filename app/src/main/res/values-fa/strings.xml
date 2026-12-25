@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phase_notice">فاز ۱: پایه پروژه. لینوکس هنوز نصب نشده است.</string>
+    <string name="device_title">این دستگاه</string>
+    <string name="android_version">اندروید %1$s (API %2$d)</string>
+    <string name="kali_arch">معماری کالی: %1$s</string>
+    <string name="unsupported">پشتیبانی نمی‌شود</string>
+    <string name="ram">رم آزاد: %1$s از %2$s</string>
+    <string name="storage">فضای آزاد: %1$s از %2$s</string>
+    <string name="refresh">به‌روزرسانی</string>
+    <string name="capabilities_title">امکانات گوشی بدون روت</string>
+    <string name="cap_device_info">اطلاعات دستگاه</string>
+    <string name="cap_files">فایل‌های انتخابی کاربر (SAF)</string>
+    <string name="cap_camera">دوربین</string>
+    <string name="cap_microphone">میکروفون</string>
+    <string name="cap_wifi_info">اطلاعات اتصال Wi-Fi</string>
+    <string name="cap_wifi_scan">اسکن شبکه‌های Wi-Fi (با محدودیت دفعات)</string>
+    <string name="cap_monitor">حالت Monitor</string>
+    <string name="cap_injection">تزریق بسته</string>
+    <string name="cap_raw">سوکت خام (Raw Socket)</string>
+    <string name="support_available">بدون نیاز به مجوز</string>
+    <string name="support_permission">نیازمند اجازه شما</string>
+    <string name="support_root">بدون روت ممکن نیست</string>
+</resources>
