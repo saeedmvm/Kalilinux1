@@ -20,10 +20,13 @@ import java.io.File
 import kotlin.concurrent.thread
 
 /** Process-wide, so a running test survives activity recreation (e.g. a language change). */
-private object ProbeState {
+object ProbeState {
     var running by mutableStateOf(false)
     var results by mutableStateOf<List<ProbeResult>>(emptyList())
     var error by mutableStateOf<String?>(null)
+
+    /** All three checks succeeded; installing Kali is pointless otherwise. */
+    val passed: Boolean get() = results.size == ProbeStep.entries.size && results.all { it.passed }
 
     fun start(context: Context) {
         if (running) return

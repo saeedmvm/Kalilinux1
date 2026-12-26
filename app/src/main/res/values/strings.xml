@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">KALI MOBILE</string>
-    <string name="phase_notice">Phase 3: Linux engine. Linux is not installed yet.</string>
+    <string name="phase_notice">Phase 4: Kali installation.</string>
     <string name="device_title">This device</string>
     <string name="android_version">Android %1$s (API %2$d)</string>
     <string name="kali_arch">Kali architecture: %1$s</string>
@@ -38,17 +38,37 @@
     <string name="language_title">Language</string>
     <string name="language_system">System default</string>
     <string name="permissions_title">Permissions</string>
-    <string name="no_permissions">This version requests no permissions.</string>
+    <string name="no_permissions">Only internet, background work and wake lock. No permission that asks you (camera, files, …).</string>
     <string name="open_system_settings">Open app settings in Android</string>
     <string name="about_title">About</string>
     <string name="version">Version %1$s</string>
     <string name="language_english" translatable="false">English</string>
     <string name="language_persian" translatable="false">فارسی</string>
     <string name="engine_title">Linux engine (PRoot)</string>
-    <string name="engine_description">Checks whether this phone can run a Linux environment. Kali is not installed yet.</string>
+    <string name="engine_description">Checks whether this phone can run a Linux environment.</string>
     <string name="engine_test">Run engine test</string>
     <string name="engine_running">Testing…</string>
     <string name="probe_start">PRoot starts</string>
     <string name="probe_trace">Process tracing works</string>
     <string name="probe_exec">Runs a program from app storage</string>
+    <string name="kali_title">Kali Linux</string>
+    <string name="kali_installed">Installed. The terminal arrives in Phase 5.</string>
+    <string name="kali_missing">Not installed.</string>
+    <string name="working">Working…</string>
+    <string name="cancel">Cancel</string>
+    <string name="cancelled">Cancelled.</string>
+    <string name="out_of_memory">Not enough memory to unpack the archive.</string>
+    <string name="download_warning">Downloads a large file from kali.download. Use Wi-Fi and keep a few GB free.</string>
+    <string name="test_first">Run the engine test first; all three checks must pass.</string>
+    <string name="install_nano">Install Kali (nano, smallest)</string>
+    <string name="install_minimal">Install Kali (minimal)</string>
+    <string name="install_done">Kali was installed.</string>
+    <string name="install_packages">Update and install base packages</string>
+    <string name="delete_kali">Delete Kali</string>
+    <string name="delete_warning">All files inside Kali will be erased.</string>
+    <string name="stage_preparing">Preparing</string>
+    <string name="stage_downloading">Downloading</string>
+    <string name="stage_verifying">Verifying</string>
+    <string name="stage_extracting">Unpacking</string>
+    <string name="stage_configuring">Configuring</string>
 </resources>

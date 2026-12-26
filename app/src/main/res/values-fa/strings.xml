@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="phase_notice">فاز ۳: موتور لینوکس. لینوکس هنوز نصب نشده است.</string>
+    <string name="phase_notice">فاز ۴: نصب کالی.</string>
     <string name="device_title">این دستگاه</string>
     <string name="android_version">اندروید %1$s (API %2$d)</string>
     <string name="kali_arch">معماری کالی: %1$s</string>
@@ -37,15 +37,35 @@
     <string name="language_title">زبان</string>
     <string name="language_system">زبان گوشی</string>
     <string name="permissions_title">مجوزها</string>
-    <string name="no_permissions">این نسخه هیچ مجوزی درخواست نمی‌کند.</string>
+    <string name="no_permissions">فقط اینترنت، کار در پس‌زمینه و بیدار نگه داشتن پردازنده. هیچ مجوزی که از شما اجازه بخواهد (دوربین، فایل و…) وجود ندارد.</string>
     <string name="open_system_settings">تنظیمات برنامه در اندروید</string>
     <string name="about_title">درباره</string>
     <string name="version">نسخه %1$s</string>
     <string name="engine_title">موتور لینوکس (PRoot)</string>
-    <string name="engine_description">بررسی می‌کند این گوشی می‌تواند محیط لینوکس را اجرا کند یا نه. کالی هنوز نصب نشده است.</string>
+    <string name="engine_description">بررسی می‌کند این گوشی می‌تواند محیط لینوکس را اجرا کند یا نه.</string>
     <string name="engine_test">اجرای آزمایش موتور</string>
     <string name="engine_running">در حال آزمایش…</string>
     <string name="probe_start">اجرای PRoot</string>
     <string name="probe_trace">ردگیری پردازش‌ها</string>
     <string name="probe_exec">اجرای برنامه از حافظه برنامه</string>
+    <string name="kali_title">کالی لینوکس</string>
+    <string name="kali_installed">نصب شده است. ترمینال در فاز ۵ اضافه می‌شود.</string>
+    <string name="kali_missing">نصب نشده است.</string>
+    <string name="working">در حال انجام…</string>
+    <string name="cancel">لغو</string>
+    <string name="cancelled">لغو شد.</string>
+    <string name="out_of_memory">حافظه رم برای باز کردن فایل کافی نیست.</string>
+    <string name="download_warning">فایل بزرگی از kali.download دانلود می‌شود. از Wi-Fi استفاده کنید و چند گیگابایت فضا خالی بگذارید.</string>
+    <string name="test_first">اول آزمایش موتور را اجرا کنید. هر سه مورد باید موفق شود.</string>
+    <string name="install_nano">نصب کالی (nano، کم‌حجم‌ترین)</string>
+    <string name="install_minimal">نصب کالی (minimal)</string>
+    <string name="install_done">کالی نصب شد.</string>
+    <string name="install_packages">به‌روزرسانی و نصب بسته‌های پایه</string>
+    <string name="delete_kali">حذف کالی</string>
+    <string name="delete_warning">همه فایل‌های داخل کالی پاک می‌شوند.</string>
+    <string name="stage_preparing">آماده‌سازی</string>
+    <string name="stage_downloading">دانلود</string>
+    <string name="stage_verifying">بررسی صحت فایل</string>
+    <string name="stage_extracting">باز کردن فایل‌ها</string>
+    <string name="stage_configuring">تنظیم سیستم</string>
 </resources>

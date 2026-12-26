@@ -24,6 +24,7 @@ fun Dashboard(readDevice: () -> DeviceSnapshot, modifier: Modifier) {
     ScreenList(R.string.app_name, modifier) {
         item { Text(stringResource(R.string.phase_notice)) }
         item { EngineSection() }
+        item { KaliSection() }
         item { DeviceCard(device, onRefresh = { device = readDevice() }) }
         item {
             Section(R.string.capabilities_title) {

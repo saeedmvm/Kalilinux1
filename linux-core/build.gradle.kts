@@ -13,5 +13,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.commons.compress)
+    implementation(libs.xz)
     testImplementation(libs.junit)
 }

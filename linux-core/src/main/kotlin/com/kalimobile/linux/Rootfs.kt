@@ -1,8 +1,13 @@
 package com.kalimobile.linux
 
 import java.io.File
+import java.io.IOException
 import java.nio.file.Files
+import java.nio.file.FileVisitResult
 import java.nio.file.LinkOption
+import java.nio.file.Path
+import java.nio.file.SimpleFileVisitor
+import java.nio.file.attribute.BasicFileAttributes
 
 /** The Kali root filesystem directory. Installing it is Phase 4. */
 class Rootfs(val directory: File) {
@@ -13,18 +18,34 @@ class Rootfs(val directory: File) {
     private fun isPresent(path: String) =
         Files.exists(File(directory, path).toPath(), LinkOption.NOFOLLOW_LINKS)
 
-    /** Files.walk never follows symlinks, so a link to shared storage cannot delete user files. */
+    /** walkFileTree never follows symlinks, so a link to shared storage cannot delete user files. */
     fun delete(): Boolean {
         val root = directory.toPath()
         if (!Files.exists(root, LinkOption.NOFOLLOW_LINKS)) return true
-        Files.walk(root).use { paths ->
-            paths.sorted(Comparator.reverseOrder()).forEach { Files.delete(it) }
-        }
+        Files.walkFileTree(root, object : SimpleFileVisitor<Path>() {
+            override fun preVisitDirectory(dir: Path, attrs: BasicFileAttributes): FileVisitResult {
+                // A package may leave read-only directories behind.
+                dir.toFile().setReadable(true)
+                dir.toFile().setWritable(true)
+                dir.toFile().setExecutable(true)
+                return FileVisitResult.CONTINUE
+            }
+
+            override fun visitFile(file: Path, attrs: BasicFileAttributes): FileVisitResult {
+                Files.delete(file)
+                return FileVisitResult.CONTINUE
+            }
+
+            override fun postVisitDirectory(dir: Path, exc: IOException?): FileVisitResult {
+                Files.delete(dir)
+                return FileVisitResult.CONTINUE
+            }
+        })
         return !Files.exists(root, LinkOption.NOFOLLOW_LINKS)
     }
 
     /** PRoot arguments for a clean login shell inside the rootfs. */
-    fun shellArguments(): List<String> = listOf(
+    fun shellArguments(vararg command: String = arrayOf("/usr/bin/bash", "--login")): List<String> = listOf(
         "-r", directory.absolutePath,
         "-0",
         "--link2symlink",
@@ -38,6 +59,5 @@ class Rootfs(val directory: File) {
         "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
         "TERM=xterm-256color",
         "LANG=C.UTF-8",
-        "/usr/bin/bash", "--login",
-    )
+    ) + command
 }

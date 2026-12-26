@@ -52,14 +52,19 @@ class PRootEngine(private val nativeDir: File, private val workDir: File) {
         val reader = thread {
             try {
                 process.inputStream.bufferedReader().forEachLine {
-                    if (output.length < MAX_OUTPUT) output.appendLine(it)
+                    output.appendLine(it)
+                    // Keep the end: that is where apt and friends report errors.
+                    if (output.length > MAX_OUTPUT) output.delete(0, output.length - MAX_OUTPUT)
                 }
             } catch (_: IOException) {
                 // The stream closes when a timed-out process is killed.
             }
         }
-        val finished = process.waitFor(timeoutSeconds, TimeUnit.SECONDS)
-        if (!finished) process.destroyForcibly()
+        val finished = try {
+            process.waitFor(timeoutSeconds, TimeUnit.SECONDS)
+        } finally {
+            if (process.isAlive) process.destroyForcibly() // timeout or cancellation
+        }
         reader.join(2_000)
         return if (finished) {
             ProcessResult(process.exitValue(), output.toString().trim())
