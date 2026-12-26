@@ -1,0 +1,83 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Create a GitHub Release with the signed APK
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SIGNING_KEY_BASE64: ${{ secrets.SIGNING_KEY_BASE64 }}
+      SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Phone-friendly upload: unpack KaliMobile*.zip from the repo root and commit its contents.
+      - name: Unpack uploaded ZIP
+        run: |
+          shopt -s nullglob
+          zips=(KaliMobile*.zip)
+          [ ${#zips[@]} -eq 0 ] && exit 0
+          [ ${#zips[@]} -eq 1 ] || { echo "Keep only one KaliMobile*.zip in the repository"; exit 1; }
+          unzip -o "${zips[0]}" -x '.github/*'
+          git rm -q --ignore-unmatch "${zips[0]}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Unpack ${zips[0]}"
+          git push
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.6.0'
+
+      - name: Test, lint and build debug APK
+        run: gradle --stacktrace test lintDebug :app:assembleDebug
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: KaliMobile-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Build and verify signed release APK
+        if: env.SIGNING_KEY_BASE64 != ''
+        run: |
+          export SIGNING_KEYSTORE="$RUNNER_TEMP/release.p12"
+          printf '%s' "$SIGNING_KEY_BASE64" | tr -d '[:space:]' | base64 -d > "$SIGNING_KEYSTORE"
+          gradle --stacktrace :app:assembleRelease
+          rm "$SIGNING_KEYSTORE"
+          version=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
+          mkdir release
+          cp app/build/outputs/apk/release/app-release.apk "release/KaliMobile-$version.apk"
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs release/*.apk
+          (cd release && sha256sum *.apk > SHA256SUMS)
+          cp THIRD_PARTY_NOTICES.md release/
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v7
+        if: env.VERSION != ''
+        with:
+          name: KaliMobile-release-apk
+          path: release/
+
+      - name: Publish GitHub Release
+        if: env.VERSION != '' && inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$VERSION" release/* --title "KALI MOBILE $VERSION" --notes "Verify the download with SHA256SUMS. Licenses in THIRD_PARTY_NOTICES.md."
