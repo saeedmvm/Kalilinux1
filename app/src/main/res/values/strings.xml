@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">KALI MOBILE</string>
-    <string name="phase_notice">Phase 11: stability.</string>
+    <string name="phase_notice">Kali Linux without root, with defensive tools.</string>
     <string name="device_title">This device</string>
     <string name="android_version">Android %1$s (API %2$d)</string>
     <string name="kali_arch">Kali architecture: %1$s</string>
@@ -151,4 +151,5 @@
     <string name="diagnostic_report">Diagnostic report</string>
     <string name="copy_report">Create and copy report</string>
     <string name="clear_crash">Clear crash record</string>
+    <string name="licenses">Open-source licenses</string>
 </resources>

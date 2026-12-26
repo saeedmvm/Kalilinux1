@@ -12,8 +12,8 @@ android {
         minSdk = 29
         // Revisit in Phase 3: executing RootFS binaries is restricted for targetSdk >= 29.
         targetSdk = 36
-        versionCode = 13
-        versionName = "0.11.0"
+        versionCode = 14
+        versionName = "1.0.0"
     }
     signingConfigs {
         getByName("debug") {
@@ -21,6 +21,23 @@ android {
             storePassword = "android"
             keyAlias = "androiddebugkey"
             keyPassword = "android"
+        }
+        // Present only in CI, from the repository secrets (docs/SIGNING.md).
+        System.getenv("SIGNING_KEYSTORE")?.let { path ->
+            create("release") {
+                storeFile = file(path)
+                storeType = "PKCS12"
+                storePassword = System.getenv("SIGNING_PASSWORD")
+                keyAlias = "kali"
+                keyPassword = System.getenv("SIGNING_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            // R8 stays off until a minified build has been tested on real devices.
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release")
         }
     }
     buildFeatures {

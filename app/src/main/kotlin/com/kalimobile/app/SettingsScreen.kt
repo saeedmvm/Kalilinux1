@@ -12,12 +12,18 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.kalimobile.core.AppLanguage
 
@@ -79,8 +85,19 @@ fun SettingsScreen(
         }
         item { DiagnosticsSection() }
         item {
+            val context = LocalContext.current
             Section(R.string.about_title) {
                 Text(stringResource(R.string.version, BuildConfig.VERSION_NAME))
+                var showLicenses by remember { mutableStateOf(false) }
+                TextButton(onClick = { showLicenses = !showLicenses }) {
+                    Text(stringResource(R.string.licenses))
+                }
+                if (showLicenses) {
+                    val notices = remember {
+                        context.assets.open("notices.txt").bufferedReader().use { it.readText() }
+                    }
+                    Text(notices, style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Ltr))
+                }
             }
         }
     }

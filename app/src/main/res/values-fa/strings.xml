@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="phase_notice">فاز ۱۱: پایداری.</string>
+    <string name="phase_notice">کالی لینوکس بدون روت، همراه ابزارهای دفاعی.</string>
     <string name="device_title">این دستگاه</string>
     <string name="android_version">اندروید %1$s (API %2$d)</string>
     <string name="kali_arch">معماری کالی: %1$s</string>
@@ -148,4 +148,5 @@
     <string name="diagnostic_report">گزارش عیب‌یابی</string>
     <string name="copy_report">ساخت و کپی گزارش</string>
     <string name="clear_crash">پاک کردن سابقه خطا</string>
+    <string name="licenses">مجوزهای متن‌باز</string>
 </resources>
