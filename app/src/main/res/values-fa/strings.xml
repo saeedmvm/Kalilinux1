@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="phase_notice">فاز ۹: دوربین و سنسورها.</string>
+    <string name="phase_notice">فاز ۱۰: ابزارهای امنیتی.</string>
     <string name="device_title">این دستگاه</string>
     <string name="android_version">اندروید %1$s (API %2$d)</string>
     <string name="kali_arch">معماری کالی: %1$s</string>
@@ -131,4 +131,16 @@
     <string name="sensor_waiting">در انتظار…</string>
     <string name="allowed">مجاز</string>
     <string name="not_allowed">داده نشده</string>
+    <string name="local_scan_title">شبکه محلی من</string>
+    <string name="i_am_authorized">این شبکه مال من است یا صاحبش اجازه بررسی داده است.</string>
+    <string name="discover_devices">یافتن دستگاه‌ها</string>
+    <string name="need_lan">به وای‌فای یا شبکه محلی خود وصل شوید و VPN را خاموش کنید.</string>
+    <string name="private_ip">IP محلی (مثلاً 192.168.1.1)</string>
+    <string name="scan_ports">بررسی پورت‌های رایج</string>
+    <string name="web_title">امنیت وب‌سایت</string>
+    <string name="http_headers">هدرهای HTTP</string>
+    <string name="log_title">تحلیل لاگ</string>
+    <string name="log_description">ورودهای ناموفق و درخواست‌های مشکوک یک فایل لاگ را خلاصه می‌کند.</string>
+    <string name="choose_log">انتخاب فایل لاگ</string>
+    <string name="result_title">نتیجه</string>
 </resources>

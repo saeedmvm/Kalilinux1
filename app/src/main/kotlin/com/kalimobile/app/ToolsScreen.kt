@@ -11,13 +11,17 @@ import androidx.compose.ui.res.stringResource
 /** A roadmap, not buttons: nothing here is clickable until the feature exists. */
 private enum class Feature(@StringRes val title: Int, val phase: Int?) {
     PACKAGES(R.string.tool_packages, null),
-    SECURITY(R.string.tool_security, 10),
     DESKTOP(R.string.tool_desktop, null),
 }
 
 @Composable
-fun ToolsScreen(modifier: Modifier, onOpenNetwork: () -> Unit, onOpenFiles: () -> Unit, onOpenCamera: () -> Unit) {
+fun ToolsScreen(modifier: Modifier, onOpenNetwork: () -> Unit, onOpenFiles: () -> Unit, onOpenCamera: () -> Unit, onOpenSecurity: () -> Unit) {
     ScreenList(R.string.nav_tools, modifier) {
+        item {
+            Section(R.string.tool_security) {
+                Button(onClick = onOpenSecurity) { Text(stringResource(R.string.open)) }
+            }
+        }
         item {
             Section(R.string.tool_camera) {
                 Button(onClick = onOpenCamera) { Text(stringResource(R.string.open)) }

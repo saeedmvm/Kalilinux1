@@ -32,6 +32,7 @@ private enum class Screen(@StringRes val title: Int, @DrawableRes val icon: Int,
     NETWORK(R.string.tool_network, R.drawable.ic_tools, inBar = false),
     FILES(R.string.tool_files, R.drawable.ic_tools, inBar = false),
     CAMERA(R.string.tool_camera, R.drawable.ic_tools, inBar = false),
+    SECURITY(R.string.tool_security, R.drawable.ic_tools, inBar = false),
 }
 
 @Composable
@@ -71,9 +72,11 @@ fun AppShell(
                 onOpenNetwork = { screen = Screen.NETWORK },
                 onOpenFiles = { screen = Screen.FILES },
                 onOpenCamera = { screen = Screen.CAMERA },
+                onOpenSecurity = { screen = Screen.SECURITY },
             )
             Screen.FILES -> FilesScreen(modifier)
             Screen.CAMERA -> CameraScreen(modifier)
+            Screen.SECURITY -> SecurityScreen(modifier.imePadding())
             Screen.NETWORK -> NetworkScreen(modifier.imePadding())
             Screen.SETTINGS -> SettingsScreen(language, onLanguage, onOpenSystemSettings, modifier)
         }

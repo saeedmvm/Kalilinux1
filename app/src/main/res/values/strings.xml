@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">KALI MOBILE</string>
-    <string name="phase_notice">Phase 9: camera and sensors.</string>
+    <string name="phase_notice">Phase 10: security toolkit.</string>
     <string name="device_title">This device</string>
     <string name="android_version">Android %1$s (API %2$d)</string>
     <string name="kali_arch">Kali architecture: %1$s</string>
@@ -134,4 +134,16 @@
     <string name="sensor_waiting">waiting…</string>
     <string name="allowed">allowed</string>
     <string name="not_allowed">not allowed</string>
+    <string name="local_scan_title">My local network</string>
+    <string name="i_am_authorized">This network is mine, or its owner allowed me to test it.</string>
+    <string name="discover_devices">Find devices</string>
+    <string name="need_lan">Connect to your Wi-Fi or LAN and turn VPN off.</string>
+    <string name="private_ip">Private IP (e.g. 192.168.1.1)</string>
+    <string name="scan_ports">Check common ports</string>
+    <string name="web_title">Website security</string>
+    <string name="http_headers">HTTP headers</string>
+    <string name="log_title">Log analyzer</string>
+    <string name="log_description">Summarises failed logins and suspicious requests in a log file.</string>
+    <string name="choose_log">Choose log file</string>
+    <string name="result_title">Result</string>
 </resources>
