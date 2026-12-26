@@ -26,6 +26,7 @@ import com.kalimobile.core.AppLanguage
 private enum class Screen(@StringRes val title: Int, @DrawableRes val icon: Int) {
     DASHBOARD(R.string.nav_dashboard, R.drawable.ic_dashboard),
     TERMINAL(R.string.nav_terminal, R.drawable.ic_shell),
+    HARDWARE(R.string.nav_hardware, R.drawable.ic_chip),
     TOOLS(R.string.nav_tools, R.drawable.ic_tools),
     SETTINGS(R.string.nav_settings, R.drawable.ic_settings),
 }
@@ -59,6 +60,7 @@ fun AppShell(
         when (screen) {
             Screen.DASHBOARD -> Dashboard(readDevice, modifier)
             Screen.TERMINAL -> TerminalScreen(modifier.imePadding())
+            Screen.HARDWARE -> HardwareScreen(modifier)
             Screen.TOOLS -> ToolsScreen(modifier)
             Screen.SETTINGS -> SettingsScreen(language, onLanguage, onOpenSystemSettings, modifier)
         }

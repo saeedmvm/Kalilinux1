@@ -18,6 +18,25 @@ class Rootfs(val directory: File) {
     private fun isPresent(path: String) =
         Files.exists(File(directory, path).toPath(), LinkOption.NOFOLLOW_LINKS)
 
+    /** Writes a file inside the rootfs; symlinks cannot redirect it outside. */
+    fun write(path: String, text: String, executable: Boolean = false) {
+        val file = entry(path)
+        Files.deleteIfExists(file.toPath())
+        file.writeText(text)
+        if (executable) file.setExecutable(true, false)
+    }
+
+    fun remove(path: String) {
+        Files.deleteIfExists(entry(path).toPath())
+    }
+
+    private fun entry(path: String): File {
+        val parts = path.split('/')
+        val parent = resolveInRoot(directory, parts.dropLast(1))
+        parent.mkdirs()
+        return File(parent, parts.last())
+    }
+
     /** walkFileTree never follows symlinks, so a link to shared storage cannot delete user files. */
     fun delete(): Boolean {
         val root = directory.toPath()

@@ -38,6 +38,7 @@ object Terminals : TerminalSessionClient {
             val engine = PRootEngine(File(appContext.applicationInfo.nativeLibraryDir), workDir)
             check(engine.isBundled) { "PRoot is not bundled for this CPU architecture" }
             val rootfs = KaliState.installer(appContext).rootfs
+            Bridge.sync(appContext) // a fresh Kali gets the kalimobile command
             val environment = engine.environment().map { "${it.key}=${it.value}" }
             val session = TerminalSession(
                 engine.executable.absolutePath,

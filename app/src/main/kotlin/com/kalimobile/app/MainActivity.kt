@@ -24,6 +24,7 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
         )
         val reader = DeviceInfoReader(applicationContext)
+        Bridge.sync(this)
         setContent {
             KaliTheme {
                 AppShell(

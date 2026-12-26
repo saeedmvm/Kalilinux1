@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">KALI MOBILE</string>
-    <string name="phase_notice">Phase 5: terminal.</string>
+    <string name="phase_notice">Phase 6: hardware bridge.</string>
     <string name="device_title">This device</string>
     <string name="android_version">Android %1$s (API %2$d)</string>
     <string name="kali_arch">Kali architecture: %1$s</string>
@@ -37,7 +37,7 @@
     <string name="language_title">Language</string>
     <string name="language_system">System default</string>
     <string name="permissions_title">Permissions</string>
-    <string name="no_permissions">Only internet, background work and wake lock. No permission that asks you (camera, files, …).</string>
+    <string name="no_permissions">Only internet, network state, background work and wake lock. No permission that asks you (camera, files, …).</string>
     <string name="open_system_settings">Open app settings in Android</string>
     <string name="about_title">About</string>
     <string name="version">Version %1$s</string>
@@ -76,4 +76,17 @@
     <string name="terminal_needs_kali">Install Kali from the dashboard first.</string>
     <string name="no_sessions">No open session. Press New.</string>
     <string name="terminal_running">Terminal sessions are running</string>
+    <string name="nav_hardware">Hardware</string>
+    <string name="bridge_title">Linux ↔ Android bridge</string>
+    <string name="bridge_on">On</string>
+    <string name="bridge_off">Off</string>
+    <string name="bridge_description">Lets Kali read the information below with the “kalimobile” command, for example: kalimobile battery. Read-only; every request is logged here.</string>
+    <string name="hw_battery">Battery</string>
+    <string name="hw_memory">Memory</string>
+    <string name="hw_storage">Storage</string>
+    <string name="hw_cpu">Processor</string>
+    <string name="hw_sensors">Sensors</string>
+    <string name="hw_network">Network</string>
+    <string name="show_all">Show all</string>
+    <string name="hide">Hide</string>
 </resources>
