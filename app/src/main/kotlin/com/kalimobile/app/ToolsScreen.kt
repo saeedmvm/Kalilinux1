@@ -9,8 +9,7 @@ import androidx.compose.ui.res.stringResource
 
 /** A roadmap, not buttons: nothing here is clickable until the feature exists. */
 private enum class Feature(@StringRes val title: Int, val phase: Int?) {
-    TERMINAL(R.string.tool_terminal, 5),
-    PACKAGES(R.string.tool_packages, 5),
+    PACKAGES(R.string.tool_packages, null),
     HARDWARE(R.string.tool_hardware, 6),
     NETWORK(R.string.tool_network, 7),
     FILES(R.string.tool_files, 8),

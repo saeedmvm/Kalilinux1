@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">KALI MOBILE</string>
-    <string name="phase_notice">Phase 4: Kali installation.</string>
+    <string name="phase_notice">Phase 5: terminal.</string>
     <string name="device_title">This device</string>
     <string name="android_version">Android %1$s (API %2$d)</string>
     <string name="kali_arch">Kali architecture: %1$s</string>
@@ -25,7 +25,6 @@
     <string name="nav_dashboard">Dashboard</string>
     <string name="nav_tools">Tools</string>
     <string name="nav_settings">Settings</string>
-    <string name="tool_terminal">Linux Terminal</string>
     <string name="tool_packages">Package Manager</string>
     <string name="tool_hardware">Hardware Monitor</string>
     <string name="tool_network">Network Center</string>
@@ -52,7 +51,7 @@
     <string name="probe_root">Simulated root works</string>
     <string name="probe_exec">Runs a program from app storage</string>
     <string name="kali_title">Kali Linux</string>
-    <string name="kali_installed">Installed. The terminal arrives in Phase 5.</string>
+    <string name="kali_installed">Installed.</string>
     <string name="kali_missing">Not installed.</string>
     <string name="working">Working…</string>
     <string name="cancel">Cancel</string>
@@ -71,4 +70,10 @@
     <string name="stage_verifying">Verifying</string>
     <string name="stage_extracting">Unpacking</string>
     <string name="stage_configuring">Configuring</string>
+    <string name="nav_terminal">Terminal</string>
+    <string name="new_session">New</string>
+    <string name="close_session">Close</string>
+    <string name="terminal_needs_kali">Install Kali from the dashboard first.</string>
+    <string name="no_sessions">No open session. Press New.</string>
+    <string name="terminal_running">Terminal sessions are running</string>
 </resources>

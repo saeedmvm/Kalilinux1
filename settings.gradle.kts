@@ -14,4 +14,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "KaliMobile"
-include(":app", ":core", ":ui", ":linux-core", ":android-bridge", ":security-toolkit")
+include(":app", ":core", ":ui", ":linux-core", ":android-bridge", ":security-toolkit", ":terminal-emulator", ":terminal-view")

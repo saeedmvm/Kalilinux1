@@ -12,8 +12,16 @@ android {
         minSdk = 29
         // Revisit in Phase 3: executing RootFS binaries is restricted for targetSdk >= 29.
         targetSdk = 36
-        versionCode = 6
-        versionName = "0.4.2"
+        versionCode = 7
+        versionName = "0.5.0"
+    }
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
     buildFeatures {
         compose = true
@@ -47,6 +55,7 @@ dependencies {
     implementation(project(":linux-core"))
     implementation(project(":android-bridge"))
     implementation(project(":security-toolkit"))
+    implementation(project(":terminal-view"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
 }

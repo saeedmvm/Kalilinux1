@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="phase_notice">فاز ۴: نصب کالی.</string>
+    <string name="phase_notice">فاز ۵: ترمینال.</string>
     <string name="device_title">این دستگاه</string>
     <string name="android_version">اندروید %1$s (API %2$d)</string>
     <string name="kali_arch">معماری کالی: %1$s</string>
@@ -24,7 +24,6 @@
     <string name="nav_dashboard">داشبورد</string>
     <string name="nav_tools">ابزارها</string>
     <string name="nav_settings">تنظیمات</string>
-    <string name="tool_terminal">ترمینال لینوکس</string>
     <string name="tool_packages">مدیریت بسته‌ها</string>
     <string name="tool_hardware">پایش سخت‌افزار</string>
     <string name="tool_network">مرکز شبکه</string>
@@ -49,7 +48,7 @@
     <string name="probe_root">شبیه‌سازی root کار می‌کند</string>
     <string name="probe_exec">اجرای برنامه از حافظه برنامه</string>
     <string name="kali_title">کالی لینوکس</string>
-    <string name="kali_installed">نصب شده است. ترمینال در فاز ۵ اضافه می‌شود.</string>
+    <string name="kali_installed">نصب شده است.</string>
     <string name="kali_missing">نصب نشده است.</string>
     <string name="working">در حال انجام…</string>
     <string name="cancel">لغو</string>
@@ -68,4 +67,10 @@
     <string name="stage_verifying">بررسی صحت فایل</string>
     <string name="stage_extracting">باز کردن فایل‌ها</string>
     <string name="stage_configuring">تنظیم سیستم</string>
+    <string name="nav_terminal">ترمینال</string>
+    <string name="new_session">جدید</string>
+    <string name="close_session">بستن</string>
+    <string name="terminal_needs_kali">اول کالی را از داشبورد نصب کنید.</string>
+    <string name="no_sessions">نشست بازی نیست. دکمه «جدید» را بزنید.</string>
+    <string name="terminal_running">نشست‌های ترمینال در حال اجرا هستند</string>
 </resources>

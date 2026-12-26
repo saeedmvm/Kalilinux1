@@ -18,6 +18,8 @@ class PRootEngine(private val nativeDir: File, private val workDir: File) {
     private val proot = File(nativeDir, "libproot.so")
     private val loader = File(nativeDir, "libproot_loader.so")
 
+    val executable: File get() = proot
+
     val isBundled: Boolean get() = proot.isFile && loader.isFile
 
     fun run(args: List<String>, timeoutSeconds: Long = 20): ProcessResult {
@@ -29,7 +31,8 @@ class PRootEngine(private val nativeDir: File, private val workDir: File) {
         }
     }
 
-    private fun execute(args: List<String>, timeoutSeconds: Long): ProcessResult {
+    /** Prepares the work directory and returns the variables PRoot needs. */
+    fun environment(): Map<String, String> {
         val libDir = File(workDir, "lib").apply { mkdirs() }
         val tmpDir = File(workDir, "tmp").apply { mkdirs() }
         // PRoot asks for libtalloc.so.2, a name Android would not extract. Recreated every time
@@ -37,17 +40,20 @@ class PRootEngine(private val nativeDir: File, private val workDir: File) {
         val link = File(libDir, "libtalloc.so.2").toPath()
         Files.deleteIfExists(link)
         Files.createSymbolicLink(link, File(nativeDir, "libtalloc.so").toPath())
+        return mapOf(
+            // Some Android kernels fail execve under PRoot's seccomp acceleration (EPERM).
+            "PROOT_NO_SECCOMP" to "1",
+            "PROOT_LOADER" to loader.absolutePath,
+            "PROOT_TMP_DIR" to tmpDir.absolutePath,
+            "LD_LIBRARY_PATH" to "${libDir.absolutePath}:${nativeDir.absolutePath}",
+        )
+    }
 
+    private fun execute(args: List<String>, timeoutSeconds: Long): ProcessResult {
         val builder = ProcessBuilder(listOf(proot.absolutePath) + args)
             .directory(workDir)
             .redirectErrorStream(true)
-        builder.environment().apply {
-            // Some Android kernels fail execve under PRoot's seccomp acceleration (EPERM).
-            put("PROOT_NO_SECCOMP", "1")
-            put("PROOT_LOADER", loader.absolutePath)
-            put("PROOT_TMP_DIR", tmpDir.absolutePath)
-            put("LD_LIBRARY_PATH", "${libDir.absolutePath}:${nativeDir.absolutePath}")
-        }
+        builder.environment().putAll(environment())
         val process = builder.start()
         process.outputStream.close()
         val output = StringBuffer()

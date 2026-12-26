@@ -59,5 +59,6 @@ class Rootfs(val directory: File) {
         "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
         "TERM=xterm-256color",
         "LANG=C.UTF-8",
+        "PROMPT_COMMAND=history -a",
     ) + command
 }

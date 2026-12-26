@@ -74,6 +74,7 @@ fun KaliSection() {
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = false
+                    Terminals.closeAll()
                     KaliService.start(context, KaliJob.DELETE)
                 }) { Text(stringResource(R.string.delete_kali)) }
             },

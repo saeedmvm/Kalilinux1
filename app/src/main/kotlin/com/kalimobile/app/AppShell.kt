@@ -3,7 +3,9 @@ package com.kalimobile.app
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -23,6 +25,7 @@ import com.kalimobile.core.AppLanguage
 
 private enum class Screen(@StringRes val title: Int, @DrawableRes val icon: Int) {
     DASHBOARD(R.string.nav_dashboard, R.drawable.ic_dashboard),
+    TERMINAL(R.string.nav_terminal, R.drawable.ic_shell),
     TOOLS(R.string.nav_tools, R.drawable.ic_tools),
     SETTINGS(R.string.nav_settings, R.drawable.ic_settings),
 }
@@ -52,9 +55,10 @@ fun AppShell(
             }
         },
     ) { padding ->
-        val modifier = Modifier.fillMaxSize().padding(padding)
+        val modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)
         when (screen) {
             Screen.DASHBOARD -> Dashboard(readDevice, modifier)
+            Screen.TERMINAL -> TerminalScreen(modifier.imePadding())
             Screen.TOOLS -> ToolsScreen(modifier)
             Screen.SETTINGS -> SettingsScreen(language, onLanguage, onOpenSystemSettings, modifier)
         }

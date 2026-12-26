@@ -7,3 +7,5 @@ local.properties
 *.zip
 app/src/main/jniLibs/
 __pycache__/
+# Public debug key, so new test builds install over old ones. Never use it for releases.
+!app/debug.keystore
