@@ -15,8 +15,13 @@ private enum class Feature(@StringRes val title: Int, val phase: Int?) {
 }
 
 @Composable
-fun ToolsScreen(modifier: Modifier, onOpenNetwork: () -> Unit, onOpenFiles: () -> Unit, onOpenCamera: () -> Unit, onOpenSecurity: () -> Unit) {
+fun ToolsScreen(modifier: Modifier, onOpenNetwork: () -> Unit, onOpenFiles: () -> Unit, onOpenCamera: () -> Unit, onOpenSecurity: () -> Unit, onOpenProcesses: () -> Unit) {
     ScreenList(R.string.nav_tools, modifier) {
+        item {
+            Section(R.string.processes_title) {
+                Button(onClick = onOpenProcesses) { Text(stringResource(R.string.open)) }
+            }
+        }
         item {
             Section(R.string.tool_security) {
                 Button(onClick = onOpenSecurity) { Text(stringResource(R.string.open)) }

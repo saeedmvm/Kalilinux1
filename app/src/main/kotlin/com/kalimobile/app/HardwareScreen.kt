@@ -23,7 +23,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import com.kalimobile.bridge.BridgeCommand
 import com.kalimobile.bridge.HardwareReader
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 @Composable
 fun HardwareScreen(modifier: Modifier) {
@@ -35,7 +37,7 @@ fun HardwareScreen(modifier: Modifier) {
     LaunchedEffect(Unit) {
         Bridge.sync(context)
         while (true) {
-            reports = BridgeCommand.entries.associateWith { reader.read(it) }
+            reports = withContext(Dispatchers.IO) { BridgeCommand.entries.associateWith { reader.read(it) } }
             delay(2_000)
         }
     }

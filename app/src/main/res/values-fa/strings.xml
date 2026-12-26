@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="phase_notice">فاز ۱۰: ابزارهای امنیتی.</string>
+    <string name="phase_notice">فاز ۱۱: پایداری.</string>
     <string name="device_title">این دستگاه</string>
     <string name="android_version">اندروید %1$s (API %2$d)</string>
     <string name="kali_arch">معماری کالی: %1$s</string>
@@ -143,4 +143,9 @@
     <string name="log_description">ورودهای ناموفق و درخواست‌های مشکوک یک فایل لاگ را خلاصه می‌کند.</string>
     <string name="choose_log">انتخاب فایل لاگ</string>
     <string name="result_title">نتیجه</string>
+    <string name="processes_title">پردازش‌ها</string>
+    <string name="too_many_processes">تعداد پردازش‌ها زیاد است؛ اندروید ممکن است بعضی را ببندد.</string>
+    <string name="diagnostic_report">گزارش عیب‌یابی</string>
+    <string name="copy_report">ساخت و کپی گزارش</string>
+    <string name="clear_crash">پاک کردن سابقه خطا</string>
 </resources>

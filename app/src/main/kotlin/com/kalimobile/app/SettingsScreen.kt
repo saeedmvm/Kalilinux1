@@ -77,6 +77,7 @@ fun SettingsScreen(
                 }
             }
         }
+        item { DiagnosticsSection() }
         item {
             Section(R.string.about_title) {
                 Text(stringResource(R.string.version, BuildConfig.VERSION_NAME))

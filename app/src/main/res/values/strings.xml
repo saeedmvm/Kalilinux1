@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">KALI MOBILE</string>
-    <string name="phase_notice">Phase 10: security toolkit.</string>
+    <string name="phase_notice">Phase 11: stability.</string>
     <string name="device_title">This device</string>
     <string name="android_version">Android %1$s (API %2$d)</string>
     <string name="kali_arch">Kali architecture: %1$s</string>
@@ -146,4 +146,9 @@
     <string name="log_description">Summarises failed logins and suspicious requests in a log file.</string>
     <string name="choose_log">Choose log file</string>
     <string name="result_title">Result</string>
+    <string name="processes_title">Processes</string>
+    <string name="too_many_processes">Many processes: Android may close some of them.</string>
+    <string name="diagnostic_report">Diagnostic report</string>
+    <string name="copy_report">Create and copy report</string>
+    <string name="clear_crash">Clear crash record</string>
 </resources>
