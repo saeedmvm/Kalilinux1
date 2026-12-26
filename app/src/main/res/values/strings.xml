@@ -49,7 +49,7 @@
     <string name="engine_test">Run engine test</string>
     <string name="engine_running">Testing…</string>
     <string name="probe_start">PRoot starts</string>
-    <string name="probe_trace">Process tracing works</string>
+    <string name="probe_root">Simulated root works</string>
     <string name="probe_exec">Runs a program from app storage</string>
     <string name="kali_title">Kali Linux</string>
     <string name="kali_installed">Installed. The terminal arrives in Phase 5.</string>

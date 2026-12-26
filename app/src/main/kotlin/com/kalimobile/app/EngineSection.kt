@@ -73,6 +73,6 @@ fun EngineSection() {
 @StringRes
 private fun ProbeStep.label(): Int = when (this) {
     ProbeStep.START -> R.string.probe_start
-    ProbeStep.TRACE -> R.string.probe_trace
+    ProbeStep.FAKE_ROOT -> R.string.probe_root
     ProbeStep.APP_DATA_EXEC -> R.string.probe_exec
 }
