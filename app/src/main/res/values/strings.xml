@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">KALI MOBILE</string>
-    <string name="phase_notice">Phase 8: file manager.</string>
+    <string name="phase_notice">Phase 9: camera and sensors.</string>
     <string name="device_title">This device</string>
     <string name="android_version">Android %1$s (API %2$d)</string>
     <string name="kali_arch">Kali architecture: %1$s</string>
@@ -37,7 +37,7 @@
     <string name="language_title">Language</string>
     <string name="language_system">System default</string>
     <string name="permissions_title">Permissions</string>
-    <string name="no_permissions">Location is the only permission you are asked for. Revoke it in the Android settings.</string>
+    <string name="no_permissions">Location, camera and microphone are asked only when you use them. Revoke them in the Android settings.</string>
     <string name="open_system_settings">Open app settings in Android</string>
     <string name="about_title">About</string>
     <string name="version">Version %1$s</string>
@@ -122,4 +122,16 @@
     <string name="copy_to_shared">Copy to shared folder</string>
     <string name="rename">Rename</string>
     <string name="delete">Delete</string>
+    <string name="camera_title">Camera</string>
+    <string name="camera_start">Turn camera on</string>
+    <string name="take_photo">Take photo</string>
+    <string name="switch_camera">Switch</string>
+    <string name="stop">Stop</string>
+    <string name="photo_saved">Saved to Pictures/KaliMobile.</string>
+    <string name="microphone_title">Microphone</string>
+    <string name="microphone_description">Shows the sound level only. Nothing is recorded or stored.</string>
+    <string name="microphone_start">Turn microphone on</string>
+    <string name="sensor_waiting">waiting…</string>
+    <string name="allowed">allowed</string>
+    <string name="not_allowed">not allowed</string>
 </resources>

@@ -53,6 +53,17 @@ fun SettingsScreen(
                 val location = context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
                     PackageManager.PERMISSION_GRANTED
                 Text(stringResource(if (location) R.string.location_granted else R.string.location_not_granted))
+                listOf(
+                    Manifest.permission.CAMERA to R.string.camera_title,
+                    Manifest.permission.RECORD_AUDIO to R.string.microphone_title,
+                ).forEach { (permission, title) ->
+                    val state = if (context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) {
+                        R.string.allowed
+                    } else {
+                        R.string.not_allowed
+                    }
+                    Text("${stringResource(title)}: ${stringResource(state)}")
+                }
                 Text(stringResource(R.string.no_permissions))
                 OutlinedButton(onClick = onOpenSystemSettings) {
                     Text(stringResource(R.string.open_system_settings))

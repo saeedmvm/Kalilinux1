@@ -12,8 +12,8 @@ android {
         minSdk = 29
         // Revisit in Phase 3: executing RootFS binaries is restricted for targetSdk >= 29.
         targetSdk = 36
-        versionCode = 10
-        versionName = "0.8.0"
+        versionCode = 11
+        versionName = "0.9.0"
     }
     signingConfigs {
         getByName("debug") {
@@ -57,5 +57,8 @@ dependencies {
     implementation(project(":security-toolkit"))
     implementation(project(":terminal-view"))
     implementation(libs.androidx.core.ktx)
+    implementation(libs.camera.camera2)
+    implementation(libs.camera.lifecycle)
+    implementation(libs.camera.view)
     implementation(libs.androidx.activity.compose)
 }

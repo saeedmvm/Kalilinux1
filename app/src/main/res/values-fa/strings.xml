@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="phase_notice">فاز ۸: مدیریت فایل.</string>
+    <string name="phase_notice">فاز ۹: دوربین و سنسورها.</string>
     <string name="device_title">این دستگاه</string>
     <string name="android_version">اندروید %1$s (API %2$d)</string>
     <string name="kali_arch">معماری کالی: %1$s</string>
@@ -36,7 +36,7 @@
     <string name="language_title">زبان</string>
     <string name="language_system">زبان گوشی</string>
     <string name="permissions_title">مجوزها</string>
-    <string name="no_permissions">تنها مجوزی که از شما خواسته می‌شود موقعیت مکانی است. لغو آن از تنظیمات اندروید انجام می‌شود.</string>
+    <string name="no_permissions">موقعیت مکانی، دوربین و میکروفون فقط هنگام استفاده درخواست می‌شوند. لغو آن‌ها از تنظیمات اندروید انجام می‌شود.</string>
     <string name="open_system_settings">تنظیمات برنامه در اندروید</string>
     <string name="about_title">درباره</string>
     <string name="version">نسخه %1$s</string>
@@ -119,4 +119,16 @@
     <string name="copy_to_shared">کپی در پوشه مشترک</string>
     <string name="rename">تغییر نام</string>
     <string name="delete">حذف</string>
+    <string name="camera_title">دوربین</string>
+    <string name="camera_start">روشن کردن دوربین</string>
+    <string name="take_photo">عکس گرفتن</string>
+    <string name="switch_camera">تعویض</string>
+    <string name="stop">توقف</string>
+    <string name="photo_saved">در Pictures/KaliMobile ذخیره شد.</string>
+    <string name="microphone_title">میکروفون</string>
+    <string name="microphone_description">فقط شدت صدا را نشان می‌دهد. چیزی ضبط یا ذخیره نمی‌شود.</string>
+    <string name="microphone_start">روشن کردن میکروفون</string>
+    <string name="sensor_waiting">در انتظار…</string>
+    <string name="allowed">مجاز</string>
+    <string name="not_allowed">داده نشده</string>
 </resources>

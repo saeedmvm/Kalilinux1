@@ -7,9 +7,13 @@ activityCompose = "1.13.0"
 junit = "4.13.2"
 commonsCompress = "1.28.0"
 xz = "1.10"
+camerax = "1.7.0"
 annotation = "1.9.1"
 
 [libraries]
+camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
+camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camerax" }
+camera-view = { module = "androidx.camera:camera-view", version.ref = "camerax" }
 androidx-annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
 commons-compress = { module = "org.apache.commons:commons-compress", version.ref = "commonsCompress" }
 xz = { module = "org.tukaani:xz", version.ref = "xz" }
