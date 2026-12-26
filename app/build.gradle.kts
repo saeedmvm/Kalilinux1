@@ -12,8 +12,8 @@ android {
         minSdk = 29
         // Revisit in Phase 3: executing RootFS binaries is restricted for targetSdk >= 29.
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.4.0"
+        versionCode = 5
+        versionName = "0.4.1"
     }
     buildFeatures {
         compose = true

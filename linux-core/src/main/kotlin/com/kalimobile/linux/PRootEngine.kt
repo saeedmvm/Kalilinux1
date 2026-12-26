@@ -42,6 +42,8 @@ class PRootEngine(private val nativeDir: File, private val workDir: File) {
             .directory(workDir)
             .redirectErrorStream(true)
         builder.environment().apply {
+            // Some Android kernels fail execve under PRoot's seccomp acceleration (EPERM).
+            put("PROOT_NO_SECCOMP", "1")
             put("PROOT_LOADER", loader.absolutePath)
             put("PROOT_TMP_DIR", tmpDir.absolutePath)
             put("LD_LIBRARY_PATH", "${libDir.absolutePath}:${nativeDir.absolutePath}")

@@ -23,10 +23,10 @@ class PRootEngineTest {
 
     @Test
     fun passesArgumentsEnvironmentAndExitCode() {
-        val engine = engine("""echo "$1 ${'$'}{PROOT_LOADER##*/}"; echo err >&2; exit 3""")
+        val engine = engine("""echo "$1 ${'$'}{PROOT_LOADER##*/} ${'$'}PROOT_NO_SECCOMP"; echo err >&2; exit 3""")
         val result = engine.run(listOf("--version"))
         assertEquals(3, result.exitCode)
-        assertTrue(result.output, "--version libproot_loader.so" in result.output)
+        assertTrue(result.output, "--version libproot_loader.so 1" in result.output)
         assertTrue("err" in result.output)
         // A second run must cope with the existing libtalloc link.
         assertEquals(3, engine.run(emptyList()).exitCode)
