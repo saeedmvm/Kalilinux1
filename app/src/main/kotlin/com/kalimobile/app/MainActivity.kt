@@ -1,6 +1,10 @@
 package com.kalimobile.app
 
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -9,6 +13,10 @@ import com.kalimobile.bridge.DeviceInfoReader
 import com.kalimobile.ui.KaliTheme
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LanguageStore.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
@@ -17,7 +25,23 @@ class MainActivity : ComponentActivity() {
         )
         val reader = DeviceInfoReader(applicationContext)
         setContent {
-            KaliTheme { Dashboard(readDevice = reader::read) }
+            KaliTheme {
+                AppShell(
+                    readDevice = reader::read,
+                    language = LanguageStore.current(this),
+                    onLanguage = { LanguageStore.select(this, it) },
+                    onOpenSystemSettings = ::openSystemSettings,
+                )
+            }
         }
+    }
+
+    private fun openSystemSettings() {
+        startActivity(
+            Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.fromParts("package", packageName, null),
+            ),
+        )
     }
 }

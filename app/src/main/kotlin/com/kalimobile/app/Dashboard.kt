@@ -2,16 +2,6 @@ package com.kalimobile.app
 
 import android.text.format.Formatter
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.Card
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -22,32 +12,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.kalimobile.bridge.DeviceSnapshot
 import com.kalimobile.core.Capability
 import com.kalimobile.core.Support
 import com.kalimobile.linux.KaliArch
 
 @Composable
-fun Dashboard(readDevice: () -> DeviceSnapshot) {
+fun Dashboard(readDevice: () -> DeviceSnapshot, modifier: Modifier) {
     var device by remember { mutableStateOf(readDevice()) }
 
-    Scaffold(modifier = Modifier.fillMaxSize()) { padding ->
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(padding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item {
-                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
-                Text(stringResource(R.string.phase_notice))
-            }
-            item { DeviceCard(device, onRefresh = { device = readDevice() }) }
-            item {
-                Section(R.string.capabilities_title) {
-                    Capability.entries.forEach {
-                        Text("${stringResource(it.label())}: ${stringResource(it.support.label())}")
-                    }
+    ScreenList(R.string.app_name, modifier) {
+        item { Text(stringResource(R.string.phase_notice)) }
+        item { EngineSection() }
+        item { DeviceCard(device, onRefresh = { device = readDevice() }) }
+        item {
+            Section(R.string.capabilities_title) {
+                Capability.entries.forEach {
+                    Text("${stringResource(it.label())}: ${stringResource(it.support.label())}")
                 }
             }
         }
@@ -67,16 +48,6 @@ private fun DeviceCard(device: DeviceSnapshot, onRefresh: () -> Unit) {
         Text(stringResource(R.string.ram, size(device.availableRam), size(device.totalRam)))
         Text(stringResource(R.string.storage, size(device.freeStorage), size(device.totalStorage)))
         TextButton(onClick = onRefresh) { Text(stringResource(R.string.refresh)) }
-    }
-}
-
-@Composable
-private fun Section(@StringRes title: Int, content: @Composable () -> Unit) {
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
-            content()
-        }
     }
 }
 

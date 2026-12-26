@@ -12,15 +12,34 @@ android {
         minSdk = 29
         // Revisit in Phase 3: executing RootFS binaries is restricted for targetSdk >= 29.
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 3
+        versionName = "0.3.0"
     }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+    // PRoot must be extracted to nativeLibraryDir to be executable.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+            keepDebugSymbols += "**/*.so"
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
+
+val fetchProot by tasks.registering(Exec::class) {
+    val script = rootProject.file("scripts/fetch_proot.py")
+    val output = file("src/main/jniLibs")
+    inputs.file(script)
+    outputs.dir(output)
+    commandLine("python3", script.absolutePath, "--out", output.absolutePath)
+}
+tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(fetchProot) }
 
 dependencies {
     implementation(project(":core"))

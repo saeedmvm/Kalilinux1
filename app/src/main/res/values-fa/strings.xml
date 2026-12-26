@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="phase_notice">فاز ۱: پایه پروژه. لینوکس هنوز نصب نشده است.</string>
+    <string name="phase_notice">فاز ۳: موتور لینوکس. لینوکس هنوز نصب نشده است.</string>
     <string name="device_title">این دستگاه</string>
     <string name="android_version">اندروید %1$s (API %2$d)</string>
     <string name="kali_arch">معماری کالی: %1$s</string>
@@ -21,4 +21,31 @@
     <string name="support_available">بدون نیاز به مجوز</string>
     <string name="support_permission">نیازمند اجازه شما</string>
     <string name="support_root">بدون روت ممکن نیست</string>
+    <string name="nav_dashboard">داشبورد</string>
+    <string name="nav_tools">ابزارها</string>
+    <string name="nav_settings">تنظیمات</string>
+    <string name="tool_terminal">ترمینال لینوکس</string>
+    <string name="tool_packages">مدیریت بسته‌ها</string>
+    <string name="tool_hardware">پایش سخت‌افزار</string>
+    <string name="tool_network">مرکز شبکه</string>
+    <string name="tool_files">مدیریت فایل</string>
+    <string name="tool_camera">مرکز دوربین</string>
+    <string name="tool_security">ابزارهای امنیتی</string>
+    <string name="tool_desktop">دسکتاپ کالی</string>
+    <string name="planned_phase">هنوز ساخته نشده است. برنامه: فاز %1$d</string>
+    <string name="not_scheduled">هنوز ساخته نشده و فاز مشخصی ندارد.</string>
+    <string name="language_title">زبان</string>
+    <string name="language_system">زبان گوشی</string>
+    <string name="permissions_title">مجوزها</string>
+    <string name="no_permissions">این نسخه هیچ مجوزی درخواست نمی‌کند.</string>
+    <string name="open_system_settings">تنظیمات برنامه در اندروید</string>
+    <string name="about_title">درباره</string>
+    <string name="version">نسخه %1$s</string>
+    <string name="engine_title">موتور لینوکس (PRoot)</string>
+    <string name="engine_description">بررسی می‌کند این گوشی می‌تواند محیط لینوکس را اجرا کند یا نه. کالی هنوز نصب نشده است.</string>
+    <string name="engine_test">اجرای آزمایش موتور</string>
+    <string name="engine_running">در حال آزمایش…</string>
+    <string name="probe_start">اجرای PRoot</string>
+    <string name="probe_trace">ردگیری پردازش‌ها</string>
+    <string name="probe_exec">اجرای برنامه از حافظه برنامه</string>
 </resources>
