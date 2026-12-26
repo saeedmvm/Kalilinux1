@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">KALI MOBILE</string>
-    <string name="phase_notice">Phase 7: network center.</string>
+    <string name="phase_notice">Phase 8: file manager.</string>
     <string name="device_title">This device</string>
     <string name="android_version">Android %1$s (API %2$d)</string>
     <string name="kali_arch">Kali architecture: %1$s</string>
@@ -111,4 +111,15 @@
     <string name="activity_log">Activity log</string>
     <string name="location_granted">Location: allowed</string>
     <string name="location_not_granted">Location: not allowed</string>
+    <string name="shared_title">Shared Android folder</string>
+    <string name="shared_none">No folder. Pick one to move files in and out; the app sees only that folder.</string>
+    <string name="shared_choose">Choose folder</string>
+    <string name="shared_remove">Remove access</string>
+    <string name="up">Up</string>
+    <string name="new_folder">New folder</string>
+    <string name="import_files">Import</string>
+    <string name="export_file">Save to phone…</string>
+    <string name="copy_to_shared">Copy to shared folder</string>
+    <string name="rename">Rename</string>
+    <string name="delete">Delete</string>
 </resources>

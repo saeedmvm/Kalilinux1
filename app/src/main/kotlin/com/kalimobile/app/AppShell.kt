@@ -30,6 +30,7 @@ private enum class Screen(@StringRes val title: Int, @DrawableRes val icon: Int,
     TOOLS(R.string.nav_tools, R.drawable.ic_tools),
     SETTINGS(R.string.nav_settings, R.drawable.ic_settings),
     NETWORK(R.string.tool_network, R.drawable.ic_tools, inBar = false),
+    FILES(R.string.tool_files, R.drawable.ic_tools, inBar = false),
 }
 
 @Composable
@@ -41,7 +42,7 @@ fun AppShell(
 ) {
     var screen by rememberSaveable { mutableStateOf(Screen.DASHBOARD) }
     BackHandler(enabled = screen != Screen.DASHBOARD) {
-        screen = if (screen == Screen.NETWORK) Screen.TOOLS else Screen.DASHBOARD
+        screen = if (!screen.inBar) Screen.TOOLS else Screen.DASHBOARD
     }
 
     Scaffold(
@@ -50,7 +51,7 @@ fun AppShell(
             NavigationBar {
                 Screen.entries.filter { it.inBar }.forEach { item ->
                     NavigationBarItem(
-                        selected = item == screen || (item == Screen.TOOLS && screen == Screen.NETWORK),
+                        selected = item == screen || (item == Screen.TOOLS && !screen.inBar),
                         onClick = { screen = item },
                         icon = { Icon(painterResource(item.icon), contentDescription = null) },
                         label = { Text(stringResource(item.title)) },
@@ -64,7 +65,12 @@ fun AppShell(
             Screen.DASHBOARD -> Dashboard(readDevice, modifier)
             Screen.TERMINAL -> TerminalScreen(modifier.imePadding())
             Screen.HARDWARE -> HardwareScreen(modifier)
-            Screen.TOOLS -> ToolsScreen(modifier, onOpenNetwork = { screen = Screen.NETWORK })
+            Screen.TOOLS -> ToolsScreen(
+                modifier,
+                onOpenNetwork = { screen = Screen.NETWORK },
+                onOpenFiles = { screen = Screen.FILES },
+            )
+            Screen.FILES -> FilesScreen(modifier)
             Screen.NETWORK -> NetworkScreen(modifier.imePadding())
             Screen.SETTINGS -> SettingsScreen(language, onLanguage, onOpenSystemSettings, modifier)
         }

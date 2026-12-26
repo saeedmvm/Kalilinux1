@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="phase_notice">فاز ۷: مرکز شبکه.</string>
+    <string name="phase_notice">فاز ۸: مدیریت فایل.</string>
     <string name="device_title">این دستگاه</string>
     <string name="android_version">اندروید %1$s (API %2$d)</string>
     <string name="kali_arch">معماری کالی: %1$s</string>
@@ -108,4 +108,15 @@
     <string name="activity_log">گزارش فعالیت‌ها</string>
     <string name="location_granted">موقعیت مکانی: مجاز</string>
     <string name="location_not_granted">موقعیت مکانی: داده نشده</string>
+    <string name="shared_title">پوشه مشترک اندروید</string>
+    <string name="shared_none">پوشه‌ای انتخاب نشده. برای جابه‌جایی فایل یک پوشه انتخاب کنید؛ برنامه فقط همان را می‌بیند.</string>
+    <string name="shared_choose">انتخاب پوشه</string>
+    <string name="shared_remove">لغو دسترسی</string>
+    <string name="up">بالا</string>
+    <string name="new_folder">پوشه جدید</string>
+    <string name="import_files">وارد کردن</string>
+    <string name="export_file">ذخیره در گوشی…</string>
+    <string name="copy_to_shared">کپی در پوشه مشترک</string>
+    <string name="rename">تغییر نام</string>
+    <string name="delete">حذف</string>
 </resources>
