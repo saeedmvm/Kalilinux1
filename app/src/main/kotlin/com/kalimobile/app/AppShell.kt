@@ -23,12 +23,13 @@ import androidx.compose.ui.res.stringResource
 import com.kalimobile.bridge.DeviceSnapshot
 import com.kalimobile.core.AppLanguage
 
-private enum class Screen(@StringRes val title: Int, @DrawableRes val icon: Int) {
+private enum class Screen(@StringRes val title: Int, @DrawableRes val icon: Int, val inBar: Boolean = true) {
     DASHBOARD(R.string.nav_dashboard, R.drawable.ic_dashboard),
     TERMINAL(R.string.nav_terminal, R.drawable.ic_shell),
     HARDWARE(R.string.nav_hardware, R.drawable.ic_chip),
     TOOLS(R.string.nav_tools, R.drawable.ic_tools),
     SETTINGS(R.string.nav_settings, R.drawable.ic_settings),
+    NETWORK(R.string.tool_network, R.drawable.ic_tools, inBar = false),
 }
 
 @Composable
@@ -39,15 +40,17 @@ fun AppShell(
     onOpenSystemSettings: () -> Unit,
 ) {
     var screen by rememberSaveable { mutableStateOf(Screen.DASHBOARD) }
-    BackHandler(enabled = screen != Screen.DASHBOARD) { screen = Screen.DASHBOARD }
+    BackHandler(enabled = screen != Screen.DASHBOARD) {
+        screen = if (screen == Screen.NETWORK) Screen.TOOLS else Screen.DASHBOARD
+    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         bottomBar = {
             NavigationBar {
-                Screen.entries.forEach { item ->
+                Screen.entries.filter { it.inBar }.forEach { item ->
                     NavigationBarItem(
-                        selected = item == screen,
+                        selected = item == screen || (item == Screen.TOOLS && screen == Screen.NETWORK),
                         onClick = { screen = item },
                         icon = { Icon(painterResource(item.icon), contentDescription = null) },
                         label = { Text(stringResource(item.title)) },
@@ -61,7 +64,8 @@ fun AppShell(
             Screen.DASHBOARD -> Dashboard(readDevice, modifier)
             Screen.TERMINAL -> TerminalScreen(modifier.imePadding())
             Screen.HARDWARE -> HardwareScreen(modifier)
-            Screen.TOOLS -> ToolsScreen(modifier)
+            Screen.TOOLS -> ToolsScreen(modifier, onOpenNetwork = { screen = Screen.NETWORK })
+            Screen.NETWORK -> NetworkScreen(modifier.imePadding())
             Screen.SETTINGS -> SettingsScreen(language, onLanguage, onOpenSystemSettings, modifier)
         }
     }

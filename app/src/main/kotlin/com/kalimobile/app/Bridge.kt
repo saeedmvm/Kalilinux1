@@ -66,7 +66,8 @@ object Bridge {
     private fun readLog(context: Context): List<String> =
         logFile(context).takeIf { it.isFile }?.readLines()?.takeLast(LOG_LIMIT).orEmpty()
 
-    private fun record(context: Context, entry: String) {
+    /** Sensitive actions, shown under Settings and in the Hardware tab. */
+    fun record(context: Context, entry: String) {
         val time = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
         log = (readLog(context) + "$time  $entry").takeLast(LOG_LIMIT)
         logFile(context).writeText(log.joinToString("\n", postfix = "\n"))

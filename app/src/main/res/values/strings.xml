@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">KALI MOBILE</string>
-    <string name="phase_notice">Phase 6: hardware bridge.</string>
+    <string name="phase_notice">Phase 7: network center.</string>
     <string name="device_title">This device</string>
     <string name="android_version">Android %1$s (API %2$d)</string>
     <string name="kali_arch">Kali architecture: %1$s</string>
@@ -37,7 +37,7 @@
     <string name="language_title">Language</string>
     <string name="language_system">System default</string>
     <string name="permissions_title">Permissions</string>
-    <string name="no_permissions">Only internet, network state, background work and wake lock. No permission that asks you (camera, files, …).</string>
+    <string name="no_permissions">Location is the only permission you are asked for. Revoke it in the Android settings.</string>
     <string name="open_system_settings">Open app settings in Android</string>
     <string name="about_title">About</string>
     <string name="version">Version %1$s</string>
@@ -89,4 +89,26 @@
     <string name="hw_network">Network</string>
     <string name="show_all">Show all</string>
     <string name="hide">Hide</string>
+    <string name="open">Open</string>
+    <string name="wifi_title">Wi-Fi</string>
+    <string name="wifi_network">Network</string>
+    <string name="wifi_why_location">Android shows Wi-Fi names only to apps with precise location. It is used for nothing else here.</string>
+    <string name="allow_location">Allow location</string>
+    <string name="location_off">Location is switched off.</string>
+    <string name="open_location_settings">Location settings</string>
+    <string name="wifi_off">Wi-Fi is off.</string>
+    <string name="wifi_not_connected">Not connected to Wi-Fi.</string>
+    <string name="scan_wifi">Scan nearby networks</string>
+    <string name="scanning">Scanning…</string>
+    <string name="scan_throttled">Android limited scanning; showing earlier results.</string>
+    <string name="hidden_network">(hidden network)</string>
+    <string name="weak_security">Weak or no encryption. Avoid sensitive use.</string>
+    <string name="diagnostics_title">Diagnostics</string>
+    <string name="authorized_only">Only test hosts that are yours or that you are allowed to test.</string>
+    <string name="host">Host or IP</string>
+    <string name="port">Port</string>
+    <string name="check_port">Check TCP port</string>
+    <string name="activity_log">Activity log</string>
+    <string name="location_granted">Location: allowed</string>
+    <string name="location_not_granted">Location: not allowed</string>
 </resources>

@@ -2,6 +2,7 @@ package com.kalimobile.app
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -10,7 +11,6 @@ import androidx.compose.ui.res.stringResource
 /** A roadmap, not buttons: nothing here is clickable until the feature exists. */
 private enum class Feature(@StringRes val title: Int, val phase: Int?) {
     PACKAGES(R.string.tool_packages, null),
-    NETWORK(R.string.tool_network, 7),
     FILES(R.string.tool_files, 8),
     CAMERA(R.string.tool_camera, 9),
     SECURITY(R.string.tool_security, 10),
@@ -18,8 +18,13 @@ private enum class Feature(@StringRes val title: Int, val phase: Int?) {
 }
 
 @Composable
-fun ToolsScreen(modifier: Modifier) {
+fun ToolsScreen(modifier: Modifier, onOpenNetwork: () -> Unit) {
     ScreenList(R.string.nav_tools, modifier) {
+        item {
+            Section(R.string.tool_network) {
+                Button(onClick = onOpenNetwork) { Text(stringResource(R.string.open)) }
+            }
+        }
         items(Feature.entries) { feature ->
             Section(feature.title) {
                 Text(

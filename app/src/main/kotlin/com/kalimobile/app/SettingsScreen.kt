@@ -1,17 +1,21 @@
 package com.kalimobile.app
 
+import android.Manifest
+import android.content.pm.PackageManager
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -45,9 +49,20 @@ fun SettingsScreen(
         }
         item {
             Section(R.string.permissions_title) {
+                val context = LocalContext.current
+                val location = context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) ==
+                    PackageManager.PERMISSION_GRANTED
+                Text(stringResource(if (location) R.string.location_granted else R.string.location_not_granted))
                 Text(stringResource(R.string.no_permissions))
                 OutlinedButton(onClick = onOpenSystemSettings) {
                     Text(stringResource(R.string.open_system_settings))
+                }
+            }
+        }
+        item {
+            Section(R.string.activity_log) {
+                Bridge.log.takeLast(20).asReversed().forEach {
+                    Text(it, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

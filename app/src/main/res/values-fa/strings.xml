@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="phase_notice">فاز ۶: پل سخت‌افزاری.</string>
+    <string name="phase_notice">فاز ۷: مرکز شبکه.</string>
     <string name="device_title">این دستگاه</string>
     <string name="android_version">اندروید %1$s (API %2$d)</string>
     <string name="kali_arch">معماری کالی: %1$s</string>
@@ -36,7 +36,7 @@
     <string name="language_title">زبان</string>
     <string name="language_system">زبان گوشی</string>
     <string name="permissions_title">مجوزها</string>
-    <string name="no_permissions">فقط اینترنت، وضعیت شبکه، کار در پس‌زمینه و بیدار نگه داشتن پردازنده. هیچ مجوزی که از شما اجازه بخواهد (دوربین، فایل و…) وجود ندارد.</string>
+    <string name="no_permissions">تنها مجوزی که از شما خواسته می‌شود موقعیت مکانی است. لغو آن از تنظیمات اندروید انجام می‌شود.</string>
     <string name="open_system_settings">تنظیمات برنامه در اندروید</string>
     <string name="about_title">درباره</string>
     <string name="version">نسخه %1$s</string>
@@ -86,4 +86,26 @@
     <string name="hw_network">شبکه</string>
     <string name="show_all">نمایش همه</string>
     <string name="hide">پنهان کردن</string>
+    <string name="open">باز کردن</string>
+    <string name="wifi_title">وای‌فای</string>
+    <string name="wifi_network">شبکه</string>
+    <string name="wifi_why_location">اندروید نام شبکه‌های Wi-Fi را فقط به برنامه‌ای با مجوز موقعیت دقیق نشان می‌دهد. اینجا استفاده دیگری از آن نمی‌شود.</string>
+    <string name="allow_location">اجازه موقعیت مکانی</string>
+    <string name="location_off">موقعیت مکانی گوشی خاموش است.</string>
+    <string name="open_location_settings">تنظیمات موقعیت مکانی</string>
+    <string name="wifi_off">وای‌فای خاموش است.</string>
+    <string name="wifi_not_connected">به وای‌فای وصل نیستید.</string>
+    <string name="scan_wifi">اسکن شبکه‌های اطراف</string>
+    <string name="scanning">در حال اسکن…</string>
+    <string name="scan_throttled">اندروید دفعات اسکن را محدود کرد؛ نتایج قبلی نمایش داده می‌شود.</string>
+    <string name="hidden_network">(شبکه مخفی)</string>
+    <string name="weak_security">رمزنگاری ضعیف یا ندارد. کار حساس انجام ندهید.</string>
+    <string name="diagnostics_title">عیب‌یابی</string>
+    <string name="authorized_only">فقط مقصدی را بررسی کنید که مال خودتان است یا اجازه دارید.</string>
+    <string name="host">نام یا IP مقصد</string>
+    <string name="port">پورت</string>
+    <string name="check_port">بررسی پورت TCP</string>
+    <string name="activity_log">گزارش فعالیت‌ها</string>
+    <string name="location_granted">موقعیت مکانی: مجاز</string>
+    <string name="location_not_granted">موقعیت مکانی: داده نشده</string>
 </resources>
