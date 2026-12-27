@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.kalimobile.desktop.DesktopScript
 import com.kalimobile.linux.PRootEngine
 import com.termux.terminal.TerminalSession
 import com.termux.terminal.TerminalSessionClient
@@ -39,6 +40,7 @@ object Terminals : TerminalSessionClient {
             check(engine.isBundled) { "PRoot is not bundled for this CPU architecture" }
             val rootfs = KaliState.installer(appContext).rootfs
             Bridge.sync(appContext) // a fresh Kali gets the kalimobile command
+            if (rootfs.isInstalled) rootfs.write(DesktopScript.PATH, DesktopScript.text, executable = true)
             val environment = engine.environment().map { "${it.key}=${it.value}" }
             val session = TerminalSession(
                 engine.executable.absolutePath,

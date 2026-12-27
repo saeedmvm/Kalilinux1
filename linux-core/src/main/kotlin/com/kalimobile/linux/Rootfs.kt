@@ -63,15 +63,25 @@ class Rootfs(val directory: File) {
         return !Files.exists(root, LinkOption.NOFOLLOW_LINKS)
     }
 
+    /** Android has no /dev/shm; desktop programs get a directory inside the rootfs instead. */
+    private fun sharedMemory(): File {
+        val shm = File(resolveInRoot(directory, listOf("tmp")), "shm")
+        if (isInstalled) shm.mkdirs()
+        return shm
+    }
+
     /** PRoot arguments for a clean login shell inside the rootfs. */
     fun shellArguments(vararg command: String = arrayOf("/usr/bin/bash", "--login")): List<String> = listOf(
         "-r", directory.absolutePath,
         "-0",
         "--link2symlink",
         "--kill-on-exit",
+        // System V shared memory, which Android kernels usually lack and X programs use.
+        "--sysvipc",
         "-b", "/dev",
         "-b", "/proc",
         "-b", "/sys",
+        "-b", "${sharedMemory().absolutePath}:/dev/shm",
         "-w", "/root",
         "/usr/bin/env", "-i",
         "HOME=/root",
