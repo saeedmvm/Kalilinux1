@@ -162,6 +162,12 @@ started=${'$'}SECONDS
 case ${'$'}profile in
 $sessionCases
 esac
+code=${'$'}?
+if [ ${'$'}code -ne 0 ]; then
+    echo "The desktop session crashed (exit ${'$'}code). Last lines of the log:"
+    grep -v 'atspi-WARNING' "${'$'}log" | grep . | tail -n 12
+    exit 1
+fi
 if [ ${'$'}((SECONDS - started)) -lt 15 ]; then
     echo "The desktop session ended at once:"; tail -n 20 "${'$'}log"; exit 1
 fi

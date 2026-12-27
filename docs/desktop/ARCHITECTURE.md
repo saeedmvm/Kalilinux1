@@ -134,3 +134,8 @@ Linux Core مستقل می‌ماند و Desktop فقط از آن استفاده
 - `ProotService` پایه مشترک `DesktopService` و `ToolService` است.
 - ۸ ابزار سبک؛ بقیه در D5 و D6.
 - روی گوشی آزمایش نشده است.
+
+## ۱۳. رفع کرش XFCE (۱.۳.۱)
+- علت (روی گوشی): `glycin 2.2.6` آیکون‌ها را با `bwrap` باز می‌کند و `bwrap` زیر PRoot شکست می‌خورد (`overflowuid: Permission denied`)؛ `libwnck` با assertion بسته می‌شد.
+- اصلاح: `GLYCIN_DISABLE_SANDBOX=i-know-the-risks` در محیط Kali. ایزولاسیون رمزگشایی تصویر داخل Kali خاموش می‌شود؛ ایزولاسیون برنامه اندروید باقی است.
+- نتیجه روی گوشی هنوز تأیید نشده است.

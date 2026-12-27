@@ -88,6 +88,9 @@ class Rootfs(val directory: File) {
         "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
         "TERM=xterm-256color",
         "LANG=C.UTF-8",
+        // Image loading (icons) sandboxes itself with bwrap, which cannot work under PRoot; without this
+        // desktop programs abort. Kali is still confined by the Android app sandbox.
+        "GLYCIN_DISABLE_SANDBOX=i-know-the-risks",
         "PROMPT_COMMAND=history -a",
     ) + command
 }
