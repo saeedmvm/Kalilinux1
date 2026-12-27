@@ -150,3 +150,8 @@ Linux Core مستقل می‌ماند و Desktop فقط از آن استفاده
 - Greenbone/OpenVAS: برای گوشی عملی نیست و اضافه نشد. Hashcat: دسترسی GPU نیست. ابزارهای بی‌سیم: Monitor Mode بدون Root ممکن نیست.
 - ظاهر: تم سبز نئون، فونت Monospace، پنل‌ها و دکمه‌های گوشه‌بریده، پس‌زمینه شبکه‌ای، شبکه کاشی‌ها در «ابزارها».
 - روی گوشی آزمایش نشده است.
+
+## ۱۶. وضعیت D7
+- `Workspace` و `ReportHtml` در `:security-toolkit` (با تست)؛ `WorkspaceStore` و `WorkspaceScreen` در `:app`.
+- PDF از طریق سیستم چاپ اندروید (Save as PDF) ساخته می‌شود.
+- روی گوشی آزمایش نشده است.

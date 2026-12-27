@@ -28,10 +28,11 @@ import com.kalimobile.ui.neonBorder
 private class Tile(@StringRes val title: Int, @DrawableRes val icon: Int, val open: () -> Unit)
 
 @Composable
-fun ToolsScreen(modifier: Modifier, onOpenManager: () -> Unit, onOpenDesktop: () -> Unit, onOpenNetwork: () -> Unit, onOpenFiles: () -> Unit, onOpenCamera: () -> Unit, onOpenSecurity: () -> Unit, onOpenProcesses: () -> Unit) {
+fun ToolsScreen(modifier: Modifier, onOpenWorkspace: () -> Unit, onOpenManager: () -> Unit, onOpenDesktop: () -> Unit, onOpenNetwork: () -> Unit, onOpenFiles: () -> Unit, onOpenCamera: () -> Unit, onOpenSecurity: () -> Unit, onOpenProcesses: () -> Unit) {
     val tiles = listOf(
         Tile(R.string.tool_desktop, R.drawable.ic_desktop, onOpenDesktop),
         Tile(R.string.tool_packages, R.drawable.ic_package, onOpenManager),
+        Tile(R.string.workspace_title, R.drawable.ic_report, onOpenWorkspace),
         Tile(R.string.tool_security, R.drawable.ic_shield, onOpenSecurity),
         Tile(R.string.tool_network, R.drawable.ic_network, onOpenNetwork),
         Tile(R.string.tool_files, R.drawable.ic_folder, onOpenFiles),
