@@ -18,9 +18,9 @@ import androidx.camera.view.PreviewView
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.Button
+import com.kalimobile.ui.Button
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.kalimobile.ui.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue

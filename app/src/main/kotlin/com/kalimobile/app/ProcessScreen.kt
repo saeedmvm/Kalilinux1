@@ -7,7 +7,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.kalimobile.ui.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -17,11 +17,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.material3.Card
+import com.kalimobile.ui.Panel
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.unit.dp
 import com.kalimobile.linux.ProcessInfo
 import com.kalimobile.linux.ProcessMonitor
 import kotlinx.coroutines.Dispatchers
@@ -52,8 +49,8 @@ fun ProcessScreen(modifier: Modifier) {
             }
         }
         items(processes, key = { it.pid }) { process ->
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(12.dp)) {
+            Panel {
+                Column {
                     val ltr = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Ltr)
                     Text("${process.pid}  ${process.name}")
                     Text("CPU ${process.cpuPercent}% · ${process.memoryKb / 1024} MB", style = ltr)

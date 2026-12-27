@@ -3,7 +3,7 @@ package com.kalimobile.app
 import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material3.Button
+import com.kalimobile.ui.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable

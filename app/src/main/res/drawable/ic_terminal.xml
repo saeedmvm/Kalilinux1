@@ -6,7 +6,7 @@
     android:viewportHeight="108">
     <path
         android:pathData="M34,38 L52,54 L34,70 M56,70 L76,70"
-        android:strokeColor="#FF4DB6FF"
+        android:strokeColor="#FF39FF88"
         android:strokeWidth="7"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />

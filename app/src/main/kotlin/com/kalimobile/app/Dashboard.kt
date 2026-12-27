@@ -2,27 +2,32 @@ package com.kalimobile.app
 
 import android.text.format.Formatter
 import androidx.annotation.StringRes
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.kalimobile.ui.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.kalimobile.bridge.DeviceSnapshot
 import com.kalimobile.core.Capability
 import com.kalimobile.core.Support
 import com.kalimobile.linux.KaliArch
+import com.kalimobile.ui.Gauge
+import com.kalimobile.ui.Panel
 
 @Composable
 fun Dashboard(readDevice: () -> DeviceSnapshot, modifier: Modifier) {
     var device by remember { mutableStateOf(readDevice()) }
 
     ScreenList(R.string.app_name, modifier) {
-        item { Text(stringResource(R.string.phase_notice)) }
+        item { Hero() }
         item { EngineSection() }
         item { KaliSection() }
         item { DeviceCard(device, onRefresh = { device = readDevice() }) }
@@ -36,6 +41,29 @@ fun Dashboard(readDevice: () -> DeviceSnapshot, modifier: Modifier) {
     }
 }
 
+private fun used(free: Long, total: Long): Float = if (total > 0) 1f - free.toFloat() / total else 0f
+
+@Composable
+private fun Hero() {
+    val green = MaterialTheme.colorScheme.primary
+    Panel {
+        Text(
+            "KALI//MOBILE",
+            color = green,
+            style = MaterialTheme.typography.displaySmall.copy(
+                fontWeight = FontWeight.Black,
+                shadow = Shadow(green.copy(alpha = 0.8f), blurRadius = 28f),
+            ),
+            maxLines = 1,
+        )
+        Text(
+            if (KaliState.installed) "[ OK ] kali rootfs" else "[ -- ] kali rootfs",
+            color = MaterialTheme.colorScheme.secondary,
+        )
+        Text(stringResource(R.string.phase_notice), style = MaterialTheme.typography.bodySmall)
+    }
+}
+
 @Composable
 private fun DeviceCard(device: DeviceSnapshot, onRefresh: () -> Unit) {
     val context = LocalContext.current
@@ -46,8 +74,14 @@ private fun DeviceCard(device: DeviceSnapshot, onRefresh: () -> Unit) {
         Text(stringResource(R.string.android_version, device.androidVersion, device.sdk))
         val arch = KaliArch.fromAbis(device.abis)?.debianName ?: stringResource(R.string.unsupported)
         Text(stringResource(R.string.kali_arch, arch))
-        Text(stringResource(R.string.ram, size(device.availableRam), size(device.totalRam)))
-        Text(stringResource(R.string.storage, size(device.freeStorage), size(device.totalStorage)))
+        Gauge(
+            stringResource(R.string.ram, size(device.availableRam), size(device.totalRam)),
+            used(device.availableRam, device.totalRam),
+        )
+        Gauge(
+            stringResource(R.string.storage, size(device.freeStorage), size(device.totalStorage)),
+            used(device.freeStorage, device.totalStorage),
+        )
         TextButton(onClick = onRefresh) { Text(stringResource(R.string.refresh)) }
     }
 }

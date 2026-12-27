@@ -3,5 +3,5 @@
     <style name="Theme.KaliMobile" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/background</item>
     </style>
-    <color name="background">#FF0B0F14</color>
+    <color name="background">#FF030604</color>
 </resources>

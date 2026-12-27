@@ -7,7 +7,7 @@ data class Localized(val en: String, val fa: String) {
 
 enum class Compatibility { EXPECTED, LIMITED, HEAVY }
 
-enum class ToolCategory { NETWORK, WEB, FILES }
+enum class ToolCategory { NETWORK, WEB, FILES, ASSESSMENT }
 
 /** A tool installed with apt from the official Kali repositories. Commands are fixed; nothing is typed in by the app. */
 data class Tool(
@@ -170,6 +170,71 @@ object ToolCatalog {
             Localized("Start the desktop, open its terminal and type: zaproxy", "دسکتاپ را باز کنید و در ترمینال آن بنویسید: zaproxy"),
             null,
             ToolCategory.WEB,
+        ),
+        Tool(
+            "file", "file",
+            Localized("Identifies what a file really is.", "نوع واقعی فایل را تشخیص می‌دهد."),
+            Compatibility.EXPECTED, light,
+            Localized("Example: file suspicious.bin", "نمونه: file suspicious.bin"),
+            "file --version; echo 'file NAME'",
+            ToolCategory.FILES,
+        ),
+        Tool(
+            "hashdeep", "hashdeep",
+            Localized("Computes and compares file hashes.", "هش فایل‌ها را محاسبه و مقایسه می‌کند."),
+            Compatibility.EXPECTED, light,
+            Localized("Example: hashdeep -r folder", "نمونه: hashdeep -r folder"),
+            "hashdeep -h",
+            ToolCategory.FILES,
+        ),
+        Tool(
+            "autopsy", "Autopsy",
+            Localized("Browser-based examination of disk images.", "بررسی ایمیج دیسک از طریق مرورگر."),
+            Compatibility.LIMITED,
+            Localized(
+                "Disk image files only; it cannot read the phone's own disk. Large storage use.",
+                "فقط فایل ایمیج دیسک؛ دیسک خود گوشی را نمی‌خواند. فضای زیادی می‌خواهد.",
+            ),
+            Localized(
+                "Run it, open the printed localhost address in your browser. Ctrl+C stops it.",
+                "اجرا کنید و آدرس localhost چاپ‌شده را در مرورگر باز کنید. با Ctrl+C بسته می‌شود.",
+            ),
+            "mkdir -p /var/lib/autopsy; autopsy",
+            ToolCategory.FILES,
+        ),
+        Tool(
+            "lynis", "Lynis",
+            Localized("Configuration audit of this Kali system.", "ممیزی تنظیمات همین سیستم Kali."),
+            Compatibility.LIMITED,
+            Localized("Checks Kali inside the app, not Android; many tests are skipped.", "Kali داخل برنامه را بررسی می‌کند نه اندروید؛ بسیاری آزمون‌ها رد می‌شوند."),
+            Localized("Audit: lynis audit system --quick", "ممیزی: lynis audit system --quick"),
+            "lynis show help",
+            ToolCategory.ASSESSMENT,
+        ),
+        Tool(
+            "nuclei", "Nuclei",
+            Localized("Template-based checks of a web server you may test.", "بررسی قالب‌محور سرور وبی که مجاز هستید."),
+            Compatibility.EXPECTED,
+            Localized("Downloads its templates on first use. Uses much data.", "در اولین اجرا قالب‌ها را دانلود می‌کند و حجم زیادی مصرف می‌کند."),
+            Localized(
+                "Safe checks, your own server: nuclei -u http://127.0.0.1:8000 -etags dos,intrusive,fuzz",
+                "بررسی امن روی سرور خودتان: nuclei -u http://127.0.0.1:8000 -etags dos,intrusive,fuzz",
+            ),
+            "nuclei -h | head -n 40",
+            ToolCategory.ASSESSMENT,
+            listOf("ca-certificates"),
+        ),
+        Tool(
+            "exploitdb", "SearchSploit",
+            Localized(
+                "Offline search of published advisories, to know what needs patching.",
+                "جست‌وجوی آفلاین آسیب‌پذیری‌های منتشرشده، برای دانستن اینکه چه چیزی باید به‌روز شود.",
+            ),
+            Compatibility.EXPECTED,
+            Localized("Large download and storage.", "دانلود و فضای زیاد."),
+            Localized("Example: searchsploit openssl 3.0", "نمونه: searchsploit openssl 3.0"),
+            "searchsploit -h | head -n 40",
+            ToolCategory.ASSESSMENT,
         ),
     )
 }

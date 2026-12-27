@@ -174,7 +174,8 @@
     <string name="tools_confirm_remove">این بسته از Kali حذف شود؟</string>
     <string name="tools_network">شبکه</string>
     <string name="tools_web">وب</string>
-    <string name="tools_files">فایل</string>
+    <string name="tools_files">فارنزیک</string>
     <string name="tools_heavy">برای گوشی بسیار سنگین است</string>
     <string name="tools_free_space">فضای خالی: %1$d مگابایت</string>
+    <string name="tools_assessment">ارزیابی</string>
 </resources>

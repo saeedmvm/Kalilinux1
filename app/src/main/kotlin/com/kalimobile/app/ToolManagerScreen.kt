@@ -1,16 +1,18 @@
 package com.kalimobile.app
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import com.kalimobile.ui.Button
+import com.kalimobile.ui.Panel
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import com.kalimobile.ui.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.kalimobile.ui.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -19,8 +21,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -66,12 +66,13 @@ fun ToolManagerScreen(modifier: Modifier, onOpenTerminal: () -> Unit) {
         }
         item { Text(stringResource(R.string.tools_free_space, freeMegabytes)) }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
                 ToolCategory.entries.forEach {
                     val name = when (it) {
                         ToolCategory.NETWORK -> R.string.tools_network
                         ToolCategory.WEB -> R.string.tools_web
                         ToolCategory.FILES -> R.string.tools_files
+                        ToolCategory.ASSESSMENT -> R.string.tools_assessment
                     }
                     FilterChip(selected = it == category, onClick = { category = it }, label = { Text(stringResource(name)) })
                 }
@@ -89,8 +90,8 @@ private fun ToolCard(tool: Tool, language: String, version: String?, enabled: Bo
     var confirmRemove by remember { mutableStateOf(false) }
     val working = ToolState.busy == tool.packageName
 
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Panel {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(tool.title, style = MaterialTheme.typography.titleMedium)
             Text(tool.description.get(language))
             Text(
