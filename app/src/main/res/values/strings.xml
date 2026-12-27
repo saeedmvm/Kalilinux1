@@ -175,4 +175,9 @@
     <string name="tools_run">Run</string>
     <string name="tools_remove">Remove</string>
     <string name="tools_confirm_remove">Remove this package from Kali?</string>
+    <string name="tools_network">Network</string>
+    <string name="tools_web">Web</string>
+    <string name="tools_files">Files</string>
+    <string name="tools_heavy">Very heavy for a phone</string>
+    <string name="tools_free_space">Free storage: %1$d MB</string>
 </resources>

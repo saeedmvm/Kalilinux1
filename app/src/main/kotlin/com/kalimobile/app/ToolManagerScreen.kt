@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -15,6 +16,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,6 +32,7 @@ import com.kalimobile.security.Compatibility
 import com.kalimobile.security.DpkgStatus
 import com.kalimobile.security.Tool
 import com.kalimobile.security.ToolCatalog
+import com.kalimobile.security.ToolCategory
 import java.io.File
 import java.io.IOException
 
@@ -54,11 +57,27 @@ fun ToolManagerScreen(modifier: Modifier, onOpenTerminal: () -> Unit) {
     // apt allows one job at a time.
     val free = busy == null && !KaliState.busy && DesktopState.status != DesktopStatus.INSTALLING
 
+    var category by rememberSaveable { mutableStateOf(ToolCategory.NETWORK) }
+    val freeMegabytes = remember(busy) { context.filesDir.usableSpace / (1024 * 1024) }
+
     ScreenList(R.string.tool_packages, modifier) {
         item {
             Text(stringResource(if (KaliState.installed) R.string.tools_notice else R.string.desktop_needs_kali))
         }
-        items(ToolCatalog.tools) { tool ->
+        item { Text(stringResource(R.string.tools_free_space, freeMegabytes)) }
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ToolCategory.entries.forEach {
+                    val name = when (it) {
+                        ToolCategory.NETWORK -> R.string.tools_network
+                        ToolCategory.WEB -> R.string.tools_web
+                        ToolCategory.FILES -> R.string.tools_files
+                    }
+                    FilterChip(selected = it == category, onClick = { category = it }, label = { Text(stringResource(name)) })
+                }
+            }
+        }
+        items(ToolCatalog.tools.filter { it.category == category }) { tool ->
             ToolCard(tool, language, versions[tool.packageName], free && KaliState.installed, onOpenTerminal)
         }
     }
@@ -85,6 +104,7 @@ private fun ToolCard(tool: Tool, language: String, version: String?, enabled: Bo
             val compatibility = when (tool.compatibility) {
                 Compatibility.EXPECTED -> R.string.tools_expected
                 Compatibility.LIMITED -> R.string.tools_limited
+                Compatibility.HEAVY -> R.string.tools_heavy
             }
             Text(stringResource(compatibility), style = MaterialTheme.typography.bodySmall)
             Text(tool.requirements.get(language), style = MaterialTheme.typography.bodySmall)
@@ -99,13 +119,15 @@ private fun ToolCard(tool: Tool, language: String, version: String?, enabled: Bo
                         onClick = { ToolService.install(context, tool.packageName) },
                     ) { Text(stringResource(R.string.tools_install)) }
                     else -> {
-                        Button(
-                            enabled = enabled,
-                            onClick = {
-                                Terminals.open(context, tool.runCommand)
-                                onOpenTerminal()
-                            },
-                        ) { Text(stringResource(R.string.tools_run)) }
+                        tool.runCommand?.let { command ->
+                            Button(
+                                enabled = enabled,
+                                onClick = {
+                                    Terminals.open(context, command)
+                                    onOpenTerminal()
+                                },
+                            ) { Text(stringResource(R.string.tools_run)) }
+                        }
                         OutlinedButton(enabled = enabled, onClick = { confirmRemove = true }) {
                             Text(stringResource(R.string.tools_remove))
                         }

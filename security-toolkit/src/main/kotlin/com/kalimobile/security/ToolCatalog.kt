@@ -5,7 +5,9 @@ data class Localized(val en: String, val fa: String) {
     fun get(language: String) = if (language == "fa") fa else en
 }
 
-enum class Compatibility { EXPECTED, LIMITED }
+enum class Compatibility { EXPECTED, LIMITED, HEAVY }
+
+enum class ToolCategory { NETWORK, WEB, FILES }
 
 /** A tool installed with apt from the official Kali repositories. Commands are fixed; nothing is typed in by the app. */
 data class Tool(
@@ -15,8 +17,11 @@ data class Tool(
     val compatibility: Compatibility,
     val requirements: Localized,
     val guide: Localized,
-    /** Shows version or help in a terminal; it contacts no host. */
-    val runCommand: String,
+    /** Shows version or help in a terminal; it contacts no host. Null for tools started from the desktop. */
+    val runCommand: String?,
+    val category: ToolCategory = ToolCategory.NETWORK,
+    /** Packages the tool needs that apt would only suggest or recommend. */
+    val extras: List<String> = emptyList(),
 )
 
 object ToolCatalog {
@@ -59,6 +64,7 @@ object ToolCatalog {
             Compatibility.EXPECTED, light,
             Localized("Example: sslscan your-server:443", "نمونه: sslscan your-server:443"),
             "sslscan --help",
+            ToolCategory.WEB,
         ),
         Tool(
             "libimage-exiftool-perl", "ExifTool",
@@ -66,6 +72,7 @@ object ToolCatalog {
             Compatibility.EXPECTED, light,
             Localized("Example: exiftool photo.jpg", "نمونه: exiftool photo.jpg"),
             "exiftool -ver; echo 'exiftool FILE'",
+            ToolCategory.FILES,
         ),
         Tool(
             "binwalk", "Binwalk",
@@ -74,6 +81,7 @@ object ToolCatalog {
             Localized("Large files need much memory.", "فایل‌های بزرگ رم زیادی می‌خواهند."),
             Localized("Example: binwalk firmware.bin", "نمونه: binwalk firmware.bin"),
             "binwalk -h | head -n 30",
+            ToolCategory.FILES,
         ),
         Tool(
             "john", "John the Ripper",
@@ -82,6 +90,86 @@ object ToolCatalog {
             Localized("Uses the CPU only; heats the phone.", "فقط از CPU استفاده می‌کند و گوشی را گرم می‌کند."),
             Localized("Speed test: john --test=5", "آزمون سرعت: john --test=5"),
             "john --list=build-info",
+            ToolCategory.FILES,
+        ),
+        Tool(
+            "tshark", "TShark (Wireshark)",
+            Localized("Analyzes saved packet capture files.", "تحلیل فایل‌های ضبط‌شده بسته‌های شبکه."),
+            Compatibility.LIMITED,
+            Localized("Live capture is impossible without root; files only.", "ضبط زنده بدون Root ممکن نیست؛ فقط فایل."),
+            Localized("Example: tshark -r capture.pcap", "نمونه: tshark -r capture.pcap"),
+            "tshark -v | head -n 20",
+        ),
+        Tool(
+            "tcpdump", "tcpdump",
+            Localized("Reads saved packet capture files.", "خواندن فایل‌های ضبط‌شده بسته‌ها."),
+            Compatibility.LIMITED,
+            Localized("Live capture is impossible without root; files only.", "ضبط زنده بدون Root ممکن نیست؛ فقط فایل."),
+            Localized("Example: tcpdump -nn -r capture.pcap", "نمونه: tcpdump -nn -r capture.pcap"),
+            "tcpdump -h",
+        ),
+        Tool(
+            "mtr-tiny", "MTR",
+            Localized("Traceroute with continuous statistics.", "مسیریابی همراه با آمار پیوسته."),
+            Compatibility.LIMITED,
+            Localized("Needs network access that many phones refuse without root.", "بسیاری گوشی‌ها بدون Root اجازه لازم را نمی‌دهند."),
+            Localized("Example: mtr -r -c 5 kali.org", "نمونه: mtr -r -c 5 kali.org"),
+            "mtr --help",
+        ),
+        Tool(
+            "whois", "Whois (IP info)",
+            Localized("Who a domain or public IP address is registered to.", "اطلاعات ثبت دامنه یا IP عمومی."),
+            Compatibility.EXPECTED, light,
+            Localized("Example: whois kali.org", "نمونه: whois kali.org"),
+            "whois --help",
+        ),
+        Tool(
+            "curl", "curl (HTTP analyzer)",
+            Localized("Shows HTTP responses and headers.", "پاسخ و هدرهای HTTP را نشان می‌دهد."),
+            Compatibility.EXPECTED, light,
+            Localized("Example: curl -sSI https://kali.org", "نمونه: curl -sSI https://kali.org"),
+            "curl --version; curl --help",
+            ToolCategory.WEB,
+            listOf("ca-certificates"),
+        ),
+        Tool(
+            "whatweb", "WhatWeb",
+            Localized("Identifies the software behind a website you may test.", "نرم‌افزار سایتی را که مجاز هستید شناسایی می‌کند."),
+            Compatibility.EXPECTED, light,
+            Localized("Your own server: whatweb http://127.0.0.1:8000", "سرور خودتان: whatweb http://127.0.0.1:8000"),
+            "whatweb --help | head -n 40",
+            ToolCategory.WEB,
+        ),
+        Tool(
+            "nikto", "Nikto",
+            Localized("Checks a web server you own for known weaknesses.", "سرور وب خودتان را برای ضعف‌های شناخته‌شده بررسی می‌کند."),
+            Compatibility.EXPECTED,
+            Localized("Sends thousands of requests; lab servers only.", "هزاران درخواست می‌فرستد؛ فقط سرور آزمایشی."),
+            Localized("Your own server: nikto -h http://127.0.0.1:8000", "سرور خودتان: nikto -h http://127.0.0.1:8000"),
+            "nikto -Help",
+            ToolCategory.WEB,
+        ),
+        Tool(
+            "testssl.sh", "testssl.sh",
+            Localized("Detailed TLS check of a server you may test.", "بررسی دقیق TLS سروری که مجاز هستید."),
+            Compatibility.EXPECTED,
+            Localized("Slow on a phone.", "روی گوشی کند است."),
+            Localized("Example: testssl your-server:443", "نمونه: testssl your-server:443"),
+            "testssl --help 2>/dev/null | head -n 40 || testssl.sh --help | head -n 40",
+            ToolCategory.WEB,
+            listOf("bind9-dnsutils", "bsdextrautils", "procps", "openssl"),
+        ),
+        Tool(
+            "zaproxy", "OWASP ZAP",
+            Localized("Graphical web application testing proxy.", "ابزار گرافیکی آزمون برنامه‌های وب."),
+            Compatibility.HEAVY,
+            Localized(
+                "Needs Java, much storage and about 1 GB of free memory. Android may close it.",
+                "جاوا، فضای زیاد و حدود ۱ گیگابایت رم آزاد می‌خواهد. ممکن است اندروید آن را ببندد.",
+            ),
+            Localized("Start the desktop, open its terminal and type: zaproxy", "دسکتاپ را باز کنید و در ترمینال آن بنویسید: zaproxy"),
+            null,
+            ToolCategory.WEB,
         ),
     )
 }

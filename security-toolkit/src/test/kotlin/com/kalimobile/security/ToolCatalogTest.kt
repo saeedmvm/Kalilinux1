@@ -32,6 +32,6 @@ class ToolCatalogTest {
     fun packageNamesAreSafeAndUnique() {
         val names = ToolCatalog.tools.map { it.packageName }
         assertEquals(names.size, names.toSet().size)
-        assertTrue(names.all { Regex("[a-z0-9][a-z0-9+.-]+").matches(it) })
+        assertTrue((names + ToolCatalog.tools.flatMap { it.extras }).all { Regex("[a-z0-9][a-z0-9+.-]+").matches(it) })
     }
 }

@@ -37,7 +37,9 @@ class ToolService : ProotService(4, R.string.tool_packages) {
                 val steps = if (intent?.action == ACTION_REMOVE) {
                     "apt-get remove -y $name"
                 } else {
-                    "apt-get update && apt-get install -y --no-install-recommends $name"
+                    val extras = ToolCatalog.tools.first { it.packageName == name }.extras
+                    "apt-get update && apt-get install -y --no-install-recommends " +
+                        (listOf(name) + extras).joinToString(" ")
                 }
                 run("/usr/bin/bash", "-c", "export DEBIAN_FRONTEND=noninteractive; dpkg --configure -a && $steps")
             }
