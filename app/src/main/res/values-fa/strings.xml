@@ -149,4 +149,18 @@
     <string name="copy_report">ساخت و کپی گزارش</string>
     <string name="clear_crash">پاک کردن سابقه خطا</string>
     <string name="licenses">مجوزهای متن‌باز</string>
+    <string name="desktop_setup">دسکتاپ</string>
+    <string name="desktop_xfce">XFCE</string>
+    <string name="desktop_lite">سبک</string>
+    <string name="desktop_portrait">عمودی</string>
+    <string name="desktop_landscape">افقی</string>
+    <string name="desktop_start">اجرای دسکتاپ</string>
+    <string name="desktop_show">نمایش دسکتاپ</string>
+    <string name="desktop_stop">توقف</string>
+    <string name="desktop_install">نصب دسکتاپ</string>
+    <string name="desktop_install_note">حدود ۱۱۰ مگابایت دانلود و ۵۵۰ مگابایت فضا. با وای‌فای نصب کنید.</string>
+    <string name="desktop_installing">در حال نصب… ممکن است طولانی شود.</string>
+    <string name="desktop_starting">در حال اجرای دسکتاپ…</string>
+    <string name="desktop_output">خروجی</string>
+    <string name="desktop_needs_kali">اول Kali را از داشبورد نصب کنید.</string>
 </resources>

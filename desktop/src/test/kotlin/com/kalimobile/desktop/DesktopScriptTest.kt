@@ -2,6 +2,7 @@ package com.kalimobile.desktop
 
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -27,6 +28,15 @@ class DesktopScriptTest {
         assertEquals(2, run().first)
         assertEquals(2, run("start", "gnome").first)
         assertEquals(2, run("start", "xfce", "1; rm -rf /").first)
+    }
+
+    @Test
+    fun onlyTheExactReadyLineGivesAPage() {
+        val url = DesktopScript.pageUrl("KALIMOBILE_READY abcd1234")!!
+        assertTrue(url.startsWith("http://127.0.0.1:6080/vnc.html#"))
+        assertTrue(url.endsWith("password=abcd1234"))
+        assertNull(DesktopScript.pageUrl("KALIMOBILE_READY a&b"))
+        assertNull(DesktopScript.pageUrl("echo KALIMOBILE_READY abcd1234"))
     }
 
     @Test

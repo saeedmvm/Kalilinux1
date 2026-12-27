@@ -7,9 +7,26 @@ package com.kalimobile.desktop
 object DesktopScript {
     const val PATH = "usr/local/bin/kali-desktop"
     const val PORT = 5901
+    const val WEB_PORT = 6080
+
+    /** Set when the app, not a person in a terminal, runs the script. */
+    const val APP_FLAG = "KALIMOBILE_APP"
+    private const val READY = "KALIMOBILE_READY"
+
+    /** The noVNC page, once the script reports ready. The password stays in the fragment, which is never sent. */
+    fun pageUrl(line: String): String? {
+        val password = Regex("^$READY ([a-z0-9]{8})$").find(line.trim())?.groupValues?.get(1) ?: return null
+        return "http://127.0.0.1:$WEB_PORT/vnc.html#autoconnect=true&resize=scale&reconnect=true&password=$password"
+    }
+
+    /** Files inside Kali that must exist before [profile] can start in the app. */
+    fun requiredFiles(profile: DesktopProfile): List<String> = listOf(
+        "usr/bin/Xtigervnc", "usr/bin/tigervncpasswd", "usr/bin/dbus-launch", "usr/bin/websockify",
+        "usr/share/novnc/vnc.html", "usr/bin/${profile.packages.first()}",
+    )
 
     private val base = listOf(
-        "tigervnc-standalone-server", "tigervnc-tools", "dbus-x11",
+        "tigervnc-standalone-server", "tigervnc-tools", "novnc", "websockify", "dbus-x11",
         "adwaita-icon-theme", "fonts-dejavu-core", "xfonts-base",
     )
 
@@ -25,6 +42,7 @@ object DesktopScript {
 # Written by KALI MOBILE each time a terminal opens; edits here are overwritten.
 set -u
 port=$PORT
+web_port=$WEB_PORT
 state="${'$'}HOME/.vnc"
 log="${'$'}state/desktop.log"
 lock=/tmp/.X1-lock
@@ -56,6 +74,7 @@ esac
 
 if [ "${'$'}command_name" = install ]; then
     export DEBIAN_FRONTEND=noninteractive
+    dpkg --configure -a || exit 1 # finishes an install that was interrupted
     apt-get update || exit 1
     apt-get install -y --no-install-recommends ${base.joinToString(" ")} ${'$'}packages || exit 1
     echo
@@ -66,9 +85,10 @@ fi
 if ! [[ ${'$'}size =~ ^[1-9][0-9]{2,3}x[1-9][0-9]{2,3}${'$'} ]]; then
     echo "Bad size: ${'$'}size (example: 720x1440)"; exit 2
 fi
-for needed in Xtigervnc tigervncpasswd dbus-launch "${'$'}program"; do
+for needed in Xtigervnc tigervncpasswd dbus-launch websockify "${'$'}program"; do
     command -v "${'$'}needed" >/dev/null || { echo "Not installed. Run: kali-desktop install ${'$'}profile"; exit 1; }
 done
+[ -f /usr/share/novnc/vnc.html ] || { echo "Not installed. Run: kali-desktop install ${'$'}profile"; exit 1; }
 if running; then echo "A desktop is already running. Stop it with Ctrl+C in its session."; exit 1; fi
 
 mkdir -p "${'$'}state" /tmp/.X11-unix /tmp/runtime-root
@@ -99,8 +119,9 @@ Xtigervnc :1 -geometry "${'$'}size" -depth 24 -rfbport "${'$'}port" -localhost=1
     -SecurityTypes VncAuth -rfbauth "${'$'}state/passwd" -desktop "KALI MOBILE" -AlwaysShared >"${'$'}log" 2>&1 &
 server=${'$'}!
 
+web=
 cleanup() {
-    kill "${'$'}server" 2>/dev/null
+    kill "${'$'}server" ${'$'}web 2>/dev/null
     rm -f "${'$'}state/passwd"
     echo
     echo "Desktop stopped."
@@ -117,6 +138,15 @@ if ! [ -S /tmp/.X11-unix/X1 ] || ! kill -0 "${'$'}server" 2>/dev/null; then
     echo "The display server did not start:"; tail -n 20 "${'$'}log"; exit 1
 fi
 
+# The in-app viewer: noVNC pages plus a WebSocket bridge to the VNC port.
+websockify --web /usr/share/novnc 127.0.0.1:"${'$'}web_port" 127.0.0.1:"${'$'}port" >>"${'$'}log" 2>&1 &
+web=${'$'}!
+sleep 2
+if ! kill -0 "${'$'}web" 2>/dev/null; then
+    echo "The in-app viewer service did not start:"; tail -n 20 "${'$'}log"; exit 1
+fi
+
+[ -n "${'$'}{$APP_FLAG:-}" ] && echo "$READY ${'$'}password"
 echo
 echo "  VNC address : 127.0.0.1:${'$'}port"
 echo "  Password    : ${'$'}password"

@@ -152,4 +152,18 @@
     <string name="copy_report">Create and copy report</string>
     <string name="clear_crash">Clear crash record</string>
     <string name="licenses">Open-source licenses</string>
+    <string name="desktop_setup">Desktop</string>
+    <string name="desktop_xfce">XFCE</string>
+    <string name="desktop_lite">Lite</string>
+    <string name="desktop_portrait">Portrait</string>
+    <string name="desktop_landscape">Landscape</string>
+    <string name="desktop_start">Start desktop</string>
+    <string name="desktop_show">Show desktop</string>
+    <string name="desktop_stop">Stop</string>
+    <string name="desktop_install">Install desktop</string>
+    <string name="desktop_install_note">Downloads about 110 MB and uses about 550 MB of storage. Use Wi-Fi.</string>
+    <string name="desktop_installing">Installing… This can take a long time.</string>
+    <string name="desktop_starting">Starting the desktop…</string>
+    <string name="desktop_output">Output</string>
+    <string name="desktop_needs_kali">Install Kali from the Dashboard first.</string>
 </resources>

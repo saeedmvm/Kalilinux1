@@ -49,12 +49,19 @@ class PRootEngine(private val nativeDir: File, private val workDir: File) {
         )
     }
 
-    private fun execute(args: List<String>, timeoutSeconds: Long): ProcessResult {
+    /** A long-running process, such as the desktop. The caller reads its output and ends it. */
+    @Throws(IOException::class)
+    fun start(args: List<String>): Process {
+        if (!isBundled) throw IOException("PRoot is not bundled for this CPU architecture")
         val builder = ProcessBuilder(listOf(proot.absolutePath) + args)
             .directory(workDir)
             .redirectErrorStream(true)
         builder.environment().putAll(environment())
-        val process = builder.start()
+        return builder.start()
+    }
+
+    private fun execute(args: List<String>, timeoutSeconds: Long): ProcessResult {
+        val process = start(args)
         process.outputStream.close()
         val output = StringBuffer()
         val reader = thread {
