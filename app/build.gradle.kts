@@ -12,8 +12,8 @@ android {
         minSdk = 29
         // Revisit in Phase 3: executing RootFS binaries is restricted for targetSdk >= 29.
         targetSdk = 36
-        versionCode = 16
-        versionName = "1.2.0"
+        versionCode = 17
+        versionName = "1.3.0"
     }
     signingConfigs {
         getByName("debug") {

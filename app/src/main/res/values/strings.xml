@@ -166,4 +166,13 @@
     <string name="desktop_starting">Starting the desktop…</string>
     <string name="desktop_output">Output</string>
     <string name="desktop_needs_kali">Install Kali from the Dashboard first.</string>
+    <string name="tools_notice">Tools come from the official Kali repositories. Use them only on devices and networks you have permission to test.</string>
+    <string name="tools_missing">Not installed</string>
+    <string name="tools_installed">Installed: %1$s</string>
+    <string name="tools_expected">Expected to work without root</string>
+    <string name="tools_limited">Limited without root</string>
+    <string name="tools_install">Install</string>
+    <string name="tools_run">Run</string>
+    <string name="tools_remove">Remove</string>
+    <string name="tools_confirm_remove">Remove this package from Kali?</string>
 </resources>

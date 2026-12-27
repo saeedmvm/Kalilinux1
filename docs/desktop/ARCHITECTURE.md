@@ -128,3 +128,9 @@ Linux Core مستقل می‌ماند و Desktop فقط از آن استفاده
 - `DesktopSession` جداگانه ساخته نشد؛ همین سرویس آن نقش را دارد.
 - websockify فقط روی `127.0.0.1:6080`؛ متن HTTP ساده فقط برای `127.0.0.1` مجاز است.
 - D2 و D3 هنوز روی گوشی آزمایش نشده‌اند.
+
+## ۱۲. وضعیت D4
+- `ToolCatalog` و `DpkgStatus` در `:security-toolkit`؛ `ToolService`، `ToolManagerScreen` در `:app`.
+- `ProotService` پایه مشترک `DesktopService` و `ToolService` است.
+- ۸ ابزار سبک؛ بقیه در D5 و D6.
+- روی گوشی آزمایش نشده است.

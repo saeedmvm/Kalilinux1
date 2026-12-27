@@ -35,6 +35,7 @@ private enum class Screen(@StringRes val title: Int, @DrawableRes val icon: Int,
     SECURITY(R.string.tool_security, R.drawable.ic_tools, inBar = false),
     PROCESSES(R.string.processes_title, R.drawable.ic_tools, inBar = false),
     DESKTOP(R.string.tool_desktop, R.drawable.ic_tools, inBar = false),
+    MANAGER(R.string.tool_packages, R.drawable.ic_tools, inBar = false),
 }
 
 @Composable
@@ -71,6 +72,7 @@ fun AppShell(
             Screen.HARDWARE -> HardwareScreen(modifier)
             Screen.TOOLS -> ToolsScreen(
                 modifier,
+                onOpenManager = { screen = Screen.MANAGER },
                 onOpenDesktop = { screen = Screen.DESKTOP },
                 onOpenNetwork = { screen = Screen.NETWORK },
                 onOpenFiles = { screen = Screen.FILES },
@@ -78,6 +80,7 @@ fun AppShell(
                 onOpenSecurity = { screen = Screen.SECURITY },
                 onOpenProcesses = { screen = Screen.PROCESSES },
             )
+            Screen.MANAGER -> ToolManagerScreen(modifier, onOpenTerminal = { screen = Screen.TERMINAL })
             Screen.DESKTOP -> DesktopScreen(modifier)
             Screen.FILES -> FilesScreen(modifier)
             Screen.CAMERA -> CameraScreen(modifier)

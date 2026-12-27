@@ -112,7 +112,7 @@ XML
 fi
 
 # Other apps on the phone can reach the port, so every start gets a new password (VNC uses 8 characters).
-password=${'$'}(LC_ALL=C tr -dc 'a-z0-9' </dev/urandom | head -c 8)
+password=${'$'}(LC_ALL=C tr -dc 'a-z0-9' </dev/urandom 2>/dev/null | head -c 8)
 (umask 077; printf '%s\n' "${'$'}password" | tigervncpasswd -f >"${'$'}state/passwd") || exit 1
 
 Xtigervnc :1 -geometry "${'$'}size" -depth 24 -rfbport "${'$'}port" -localhost=1 \
@@ -146,12 +146,16 @@ if ! kill -0 "${'$'}web" 2>/dev/null; then
     echo "The in-app viewer service did not start:"; tail -n 20 "${'$'}log"; exit 1
 fi
 
-[ -n "${'$'}{$APP_FLAG:-}" ] && echo "$READY ${'$'}password"
-echo
-echo "  VNC address : 127.0.0.1:${'$'}port"
-echo "  Password    : ${'$'}password"
-echo "  Keep this session open. Ctrl+C stops the desktop. Log: ${'$'}log"
-echo
+if [ -n "${'$'}{$APP_FLAG:-}" ]; then
+    echo "$READY ${'$'}password"
+    echo "Desktop is running. Log: ${'$'}log"
+else
+    echo
+    echo "  VNC address : 127.0.0.1:${'$'}port"
+    echo "  Password    : ${'$'}password"
+    echo "  Keep this session open. Ctrl+C stops the desktop. Log: ${'$'}log"
+    echo
+fi
 
 export DISPLAY=:1 XDG_RUNTIME_DIR=/tmp/runtime-root
 started=${'$'}SECONDS

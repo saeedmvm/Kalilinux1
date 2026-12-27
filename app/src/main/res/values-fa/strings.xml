@@ -163,4 +163,13 @@
     <string name="desktop_starting">در حال اجرای دسکتاپ…</string>
     <string name="desktop_output">خروجی</string>
     <string name="desktop_needs_kali">اول Kali را از داشبورد نصب کنید.</string>
+    <string name="tools_notice">ابزارها از مخزن رسمی Kali نصب می‌شوند. فقط روی دستگاه‌ها و شبکه‌هایی استفاده کنید که اجازه بررسی آن‌ها را دارید.</string>
+    <string name="tools_missing">نصب نشده</string>
+    <string name="tools_installed">نصب شده: %1$s</string>
+    <string name="tools_expected">انتظار می‌رود بدون Root کار کند</string>
+    <string name="tools_limited">بدون Root محدود است</string>
+    <string name="tools_install">نصب</string>
+    <string name="tools_run">اجرا</string>
+    <string name="tools_remove">حذف</string>
+    <string name="tools_confirm_remove">این بسته از Kali حذف شود؟</string>
 </resources>

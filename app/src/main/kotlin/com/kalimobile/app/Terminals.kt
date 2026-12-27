@@ -31,7 +31,8 @@ object Terminals : TerminalSessionClient {
     private var nextNumber = 1
     private lateinit var appContext: Context
 
-    fun open(context: Context) {
+    /** [command] must be a constant of the app; the shell stays open after it. */
+    fun open(context: Context, command: String? = null) {
         appContext = context.applicationContext
         error = null
         try {
@@ -45,7 +46,11 @@ object Terminals : TerminalSessionClient {
             val session = TerminalSession(
                 engine.executable.absolutePath,
                 workDir.absolutePath,
-                (listOf(engine.executable.absolutePath) + rootfs.shellArguments()).toTypedArray(),
+                (listOf(engine.executable.absolutePath) + if (command == null) {
+                    rootfs.shellArguments()
+                } else {
+                    rootfs.shellArguments("/usr/bin/bash", "--login", "-c", "$command; exec /usr/bin/bash --login")
+                }).toTypedArray(),
                 environment.toTypedArray(),
                 3000,
                 this,

@@ -48,6 +48,14 @@
                 android:value="Linux desktop session started by the user" />
         </service>
         <service
+            android:name=".ToolService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Package installation started by the user" />
+        </service>
+        <service
             android:name=".KaliService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
